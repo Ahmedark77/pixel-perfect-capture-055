@@ -4,8 +4,8 @@
   "description": "Build your best self: Muslim discipline, physical strength, knowledge, finance and habits — engineered into one daily system.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#07142d",
-  "theme_color": "#07142d",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
   "orientation": "portrait",
   "icons": [
     { "src": "/app-icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
