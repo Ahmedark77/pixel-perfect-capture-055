@@ -164,7 +164,7 @@ function Dashboard() {
       {/* Bento cockpit */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {/* Overall progress — hero card */}
-        <BentoCard className="col-span-2 row-span-2 flex flex-col justify-between p-5">
+        <BentoCard className="col-span-2 flex flex-col justify-between p-5 md:row-span-2">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
               Today&apos;s command center
