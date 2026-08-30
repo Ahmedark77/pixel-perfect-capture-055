@@ -610,3 +610,22 @@ function Rollup({ label, value, sub }: { label: string; value: string; sub: stri
     </div>
   );
 }
+
+function BentoCard({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "rounded-3xl border border-border bg-card transition-colors hover:border-primary/20",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
