@@ -1,0 +1,69 @@
+import type { LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export type ModuleTab<T extends string = string> = {
+  id: T;
+  label: string;
+  icon?: LucideIcon;
+  badge?: string | number;
+};
+
+/**
+ * Polished segmented navigation used inside major app modules.
+ * Mobile-first: horizontally scrollable, large touch targets, no wrapping.
+ */
+export function ModuleTabs<T extends string>({
+  tabs,
+  active,
+  onChange,
+  ariaLabel = "Section tabs",
+}: {
+  tabs: readonly ModuleTab<T>[];
+  active: T;
+  onChange: (tab: T) => void;
+  ariaLabel?: string;
+}) {
+  return (
+    <div
+      role="tablist"
+      aria-label={ariaLabel}
+      className="sticky top-[calc(max(env(safe-area-inset-top),0.75rem)+3rem)] z-30 -mx-5 border-y border-border/70 bg-background/85 px-5 py-2 shadow-[0_10px_30px_-24px_var(--color-navy)] backdrop-blur-xl"
+    >
+      <div className="no-scrollbar flex snap-x gap-1.5 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1.5">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          const selected = active === tab.id;
+          return (
+            <button
+              key={tab.id}
+              role="tab"
+              aria-selected={selected}
+              onClick={() => onChange(tab.id)}
+              className={cn(
+                "flex min-h-10 shrink-0 snap-start items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all",
+                selected
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+              )}
+            >
+              {Icon && <Icon className="h-4 w-4 shrink-0" />}
+              <span>{tab.label}</span>
+              {tab.badge !== undefined && (
+                <span
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[10px] tabular-nums",
+                    selected
+                      ? "bg-primary-foreground/15 text-primary-foreground"
+                      : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  {tab.badge}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

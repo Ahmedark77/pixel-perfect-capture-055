@@ -1,0 +1,16 @@
+{
+  "name": "The Architect",
+  "short_name": "Architect",
+  "description": "Build your best self: Muslim discipline, physical strength, knowledge, finance and habits — engineered into one daily system.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07142d",
+  "theme_color": "#07142d",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/app-icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "maskable" }
+  ]
+}
