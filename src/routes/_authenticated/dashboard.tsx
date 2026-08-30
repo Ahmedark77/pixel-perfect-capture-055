@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
+import { cn } from "@/lib/utils";
 import { useStore, todayKey, scheduleTypeToday } from "@/lib/store";
 import type { MuslimDay } from "@/routes/_authenticated/muslim";
 import type { NutritionDay, GymDay } from "@/routes/_authenticated/physical";
