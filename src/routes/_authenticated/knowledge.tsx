@@ -11,6 +11,7 @@ import { NumberInput } from "@/components/NumberInput";
 import { QuotesLibrary } from "@/components/QuotesLibrary";
 import { historyStats, historySum, historySeries } from "@/lib/stats";
 import { StatTile, GoalBar, StreakStats, Sparkline } from "@/components/Stats";
+import { StudyWorkspace } from "@/components/StudyWorkspace";
 
 
 
