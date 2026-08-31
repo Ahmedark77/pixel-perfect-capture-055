@@ -174,7 +174,7 @@ function KnowledgePage() {
         ))}
       </div>
 
-      {tab === "Study" && <StudyTab day={day} setDay={setDay} />}
+      {tab === "Study" && <StudyWorkspace day={day} setDay={setDay} />}
       {tab === "Roadmap" && <RoadmapTab items={milestones} setItems={setMilestones} />}
       {tab === "Library" && <LibraryTab items={books} setItems={setBooks} />}
       {tab === "Quotes" && <QuotesLibrary />}
