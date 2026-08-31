@@ -6,7 +6,9 @@ import {
   ResetButton,
   SectionCard,
 } from "@/routes/_authenticated/muslim";
-import { Plus, Pencil, Trash2, Check, X, Search, Sparkle } from "lucide-react";
+import { Plus, Pencil, Trash2, Check, X, Search, Sparkle, LayoutGrid, Layers, Repeat, NotebookPen } from "lucide-react";
+import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
+import { SystemsSection } from "@/components/SystemsSection";
 
 const CATEGORIES = ["Islamic", "Fitness", "Knowledge", "Personal", "Family", "Skill"] as const;
 type Category = (typeof CATEGORIES)[number];
