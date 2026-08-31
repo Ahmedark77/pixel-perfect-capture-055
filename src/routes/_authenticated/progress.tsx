@@ -134,8 +134,14 @@ export const Route = createFileRoute("/_authenticated/progress")({
   component: ProgressPage,
 });
 
-const TABS = ["Overview", "Habits", "Skills", "Journal"] as const;
-type Tab = (typeof TABS)[number];
+const TABS: readonly ModuleTab<"Overview" | "Systems" | "Habits" | "Skills" | "Journal">[] = [
+  { id: "Overview", label: "Overview", icon: LayoutGrid },
+  { id: "Systems", label: "Systems", icon: Layers },
+  { id: "Habits", label: "Habits", icon: Repeat },
+  { id: "Skills", label: "Skills", icon: Sparkle },
+  { id: "Journal", label: "Journal", icon: NotebookPen },
+];
+type Tab = (typeof TABS)[number]["id"];
 
 function ProgressPage() {
   const [tab, setTab] = useState<Tab>("Overview");
@@ -145,27 +151,14 @@ function ProgressPage() {
       <header>
         <h1 className="font-display text-3xl font-bold">Progress</h1>
         <p className="text-sm text-muted-foreground">
-          Priorities, tasks, habits, skills & journaling
+          Systems, habits, skills & compound execution
         </p>
       </header>
 
-      <div className="grid grid-cols-4 gap-2">
-        {TABS.map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`rounded-xl border px-1 py-2.5 text-center text-[13px] font-medium leading-none transition-colors ${
-              tab === t
-                ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                : "border-border bg-background text-foreground hover:bg-accent/40"
-            }`}
-          >
-            {t}
-          </button>
-        ))}
-      </div>
+      <ModuleTabs tabs={TABS} active={tab} onChange={setTab} ariaLabel="Progress sections" />
 
       {tab === "Overview" && <OverviewSection />}
+      {tab === "Systems" && <SystemsSection />}
       {tab === "Habits" && <HabitsSection />}
       {tab === "Skills" && <SkillsSection />}
       {tab === "Journal" && <JournalSection />}
