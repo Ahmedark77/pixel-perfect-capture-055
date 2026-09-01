@@ -457,6 +457,9 @@ function HabitsSection() {
         ))}
       </div>
 
+      <HabitTracker habits={habits} />
+
+
       {visible.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
           No habits yet. Add your first above.
