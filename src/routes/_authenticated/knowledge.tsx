@@ -6,12 +6,20 @@ import {
   ResetButton,
   SectionCard,
 } from "@/routes/_authenticated/muslim";
-import { Plus, Play, Pause, Square, Trash2, BookOpen, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
+import { Plus, Play, Pause, Square, Trash2, BookOpen, Sparkles, ChevronDown, ChevronUp, Timer, Map, Quote } from "lucide-react";
 import { NumberInput } from "@/components/NumberInput";
 import { QuotesLibrary } from "@/components/QuotesLibrary";
 import { historyStats, historySum, historySeries } from "@/lib/stats";
 import { StatTile, GoalBar, StreakStats, Sparkline } from "@/components/Stats";
 import { StudyWorkspace } from "@/components/StudyWorkspace";
+import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
+
+const KNOWLEDGE_TABS: readonly ModuleTab<"Study" | "Roadmap" | "Library" | "Quotes">[] = [
+  { id: "Study", label: "Study", icon: Timer },
+  { id: "Roadmap", label: "Roadmap", icon: Map },
+  { id: "Library", label: "Library", icon: BookOpen },
+  { id: "Quotes", label: "Quotes", icon: Quote },
+];
 
 
 
