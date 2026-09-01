@@ -6,12 +6,20 @@ import {
   ResetButton,
   SectionCard,
 } from "@/routes/_authenticated/muslim";
-import { Plus, Play, Pause, Square, Trash2, BookOpen, Sparkles, ChevronDown, ChevronUp } from "lucide-react";
+import { Plus, Play, Pause, Square, Trash2, BookOpen, Sparkles, ChevronDown, ChevronUp, Timer, Map, Quote } from "lucide-react";
 import { NumberInput } from "@/components/NumberInput";
 import { QuotesLibrary } from "@/components/QuotesLibrary";
 import { historyStats, historySum, historySeries } from "@/lib/stats";
 import { StatTile, GoalBar, StreakStats, Sparkline } from "@/components/Stats";
 import { StudyWorkspace } from "@/components/StudyWorkspace";
+import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
+
+const KNOWLEDGE_TABS: readonly ModuleTab<"Study" | "Roadmap" | "Library" | "Quotes">[] = [
+  { id: "Study", label: "Study", icon: Timer },
+  { id: "Roadmap", label: "Roadmap", icon: Map },
+  { id: "Library", label: "Library", icon: BookOpen },
+  { id: "Quotes", label: "Quotes", icon: Quote },
+];
 
 
 
@@ -169,11 +177,7 @@ function KnowledgePage() {
         <ResetButton onClick={() => removeItem(`study:${today}`)} />
       </header>
 
-      <div className="grid grid-cols-4 gap-2">
-        {(["Study", "Roadmap", "Library", "Quotes"] as const).map((t) => (
-          <PillToggle key={t} active={tab === t} onClick={() => setTab(t)} label={t} />
-        ))}
-      </div>
+      <ModuleTabs tabs={KNOWLEDGE_TABS} active={tab} onChange={setTab} ariaLabel="Knowledge sections" />
 
       {tab === "Study" && <StudyWorkspace day={day} setDay={setDay} />}
       {tab === "Roadmap" && <RoadmapTab items={milestones} setItems={setMilestones} />}

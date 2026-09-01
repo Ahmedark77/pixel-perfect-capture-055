@@ -8,6 +8,7 @@ import {
 } from "@/routes/_authenticated/muslim";
 import { Plus, Pencil, Trash2, Check, X, Search, Sparkle, LayoutGrid, Layers, Repeat, NotebookPen } from "lucide-react";
 import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
+import { HabitTracker } from "@/components/HabitTracker";
 import { SystemsSection } from "@/components/SystemsSection";
 import {
   SYSTEMS_KEY,
@@ -455,6 +456,9 @@ function HabitsSection() {
           <PillToggle key={c} active={filter === c} onClick={() => setFilter(c)} label={c} />
         ))}
       </div>
+
+      <HabitTracker habits={habits} />
+
 
       {visible.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
