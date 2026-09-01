@@ -221,8 +221,11 @@ function OverviewSection() {
         </div>
       </section>
 
+      <SystemsPulse />
+
       <Top5Section />
       <TodoSection />
+
 
       {habits.length > 0 && (
         <SectionCard title={`Habits · ${habitsDone}/${habits.length}`}>
