@@ -291,6 +291,90 @@ function OverviewSection() {
   );
 }
 
+/** Compound-effect pulse: how the user's systems are actually compounding. */
+function SystemsPulse() {
+  const today = todayKey();
+  const [systems] = useStore<System[]>(SYSTEMS_KEY, []);
+  const [log] = useStore<SystemLog>(logKey(today), {});
+  const active = systems.filter((s) => !s.archived);
+
+  const rows = useMemo(
+    () => active.map((s) => ({ sys: s, stats: systemStats(s) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [active.length, JSON.stringify(log), systems],
+  );
+
+  if (active.length === 0) {
+    return (
+      <SectionCard title="Compound effect">
+        <p className="text-sm text-muted-foreground">
+          No systems yet. Goals set the direction — systems create the compounding. Open the
+          Systems tab to build your first one from a template.
+        </p>
+      </SectionCard>
+    );
+  }
+
+  const compound = Math.round(
+    (rows.reduce((a, r) => a + r.stats.compound, 0) / rows.length) * 100,
+  );
+  const doneToday = rows.reduce((a, r) => a + r.stats.todayDone, 0);
+  const dueToday = rows.reduce((a, r) => a + r.stats.todayTotal, 0);
+  const bestChain = Math.max(...rows.map((r) => r.stats.chain));
+  const weakest = [...rows].sort((a, b) => a.stats.compound - b.stats.compound)[0];
+  const strongest = [...rows].sort((a, b) => b.stats.compound - a.stats.compound)[0];
+
+  return (
+    <SectionCard
+      title="Compound effect"
+      right={<span className="text-xs text-muted-foreground">{active.length} systems</span>}
+    >
+      <div className="flex items-center gap-4 rounded-xl border border-border bg-background p-3">
+        <div className="relative h-16 w-16 shrink-0">
+          <svg viewBox="0 0 64 64" className="h-full w-full -rotate-90">
+            <circle cx="32" cy="32" r="27" fill="none" stroke="var(--color-ring-track)" strokeWidth="7" />
+            <circle
+              cx="32"
+              cy="32"
+              r="27"
+              fill="none"
+              stroke="var(--color-primary)"
+              strokeWidth="7"
+              strokeLinecap="round"
+              strokeDasharray={2 * Math.PI * 27}
+              strokeDashoffset={2 * Math.PI * 27 * (1 - compound / 100)}
+            />
+          </svg>
+          <span className="absolute inset-0 flex items-center justify-center font-display text-sm font-bold tabular-nums">
+            {compound}%
+          </span>
+        </div>
+        <div className="min-w-0 flex-1 space-y-1 text-sm">
+          <p className="text-muted-foreground">
+            Actions today{" "}
+            <span className="font-display font-bold text-foreground tabular-nums">
+              {doneToday}/{dueToday}
+            </span>{" "}
+            · best chain{" "}
+            <span className="font-display font-bold text-foreground tabular-nums">{bestChain}d</span>
+          </p>
+          {strongest && (
+            <p className="truncate text-xs text-success">
+              Strongest: {strongest.sys.name} · {Math.round(strongest.stats.compound * 100)}%
+            </p>
+          )}
+          {weakest && (
+            <p className="truncate text-xs text-destructive">
+              Weakest link: {weakest.sys.name}
+              {weakest.stats.bottleneck ? ` — ${weakest.stats.bottleneck.action.text}` : ""}
+            </p>
+          )}
+        </div>
+      </div>
+    </SectionCard>
+  );
+}
+
 function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-border bg-background p-2">
