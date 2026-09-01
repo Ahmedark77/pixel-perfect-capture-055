@@ -8,6 +8,7 @@ import {
 } from "@/routes/_authenticated/muslim";
 import { Plus, Pencil, Trash2, Check, X, Search, Sparkle, LayoutGrid, Layers, Repeat, NotebookPen } from "lucide-react";
 import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
+import { HabitTracker } from "@/components/HabitTracker";
 import { SystemsSection } from "@/components/SystemsSection";
 import {
   SYSTEMS_KEY,
