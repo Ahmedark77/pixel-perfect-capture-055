@@ -5,7 +5,25 @@ import {
   PillToggle,
   SectionCard,
 } from "@/routes/_authenticated/muslim";
-import { Plus, Trash2, TrendingUp, TrendingDown, Wallet, PiggyBank, LineChart } from "lucide-react";
+import {
+  Plus,
+  Trash2,
+  TrendingUp,
+  TrendingDown,
+  Wallet,
+  PiggyBank,
+  LineChart,
+  LayoutGrid,
+  CalendarClock,
+  CreditCard,
+  Receipt,
+  Banknote,
+  Target,
+  CalendarRange,
+  HandCoins,
+} from "lucide-react";
+import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
+import { BillsSection, DebtsSection, ZakatSection, HealthScore, RuleSplit, type Bill, type Debt } from "@/components/FinanceTools";
 
 export type Account = { id: string; name: string; type: "Cash" | "Bank" | "Savings" | "Investment"; balance: number };
 export type BudgetCategory = { id: string; name: string; monthly: number };
