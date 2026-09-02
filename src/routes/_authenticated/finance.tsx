@@ -87,7 +87,20 @@ export const Route = createFileRoute("/_authenticated/finance")({
   component: FinancePage,
 });
 
-type Tab = "Overview" | "Year" | "Budget" | "Expenses" | "Income" | "Savings" | "Investments";
+const FIN_TABS = [
+  { id: "Overview", label: "Overview", icon: LayoutGrid },
+  { id: "Budget", label: "Budget", icon: Target },
+  { id: "Expenses", label: "Expenses", icon: Receipt },
+  { id: "Income", label: "Income", icon: Banknote },
+  { id: "Bills", label: "Bills", icon: CalendarClock },
+  { id: "Debts", label: "Debts", icon: CreditCard },
+  { id: "Savings", label: "Savings", icon: PiggyBank },
+  { id: "Investments", label: "Invest", icon: LineChart },
+  { id: "Zakat", label: "Zakat", icon: HandCoins },
+  { id: "Year", label: "Year", icon: CalendarRange },
+] as const satisfies readonly ModuleTab<string>[];
+
+type Tab = (typeof FIN_TABS)[number]["id"];
 
 function FinancePage() {
   const [tab, setTab] = useState<Tab>("Overview");
@@ -98,6 +111,8 @@ function FinancePage() {
   const [investments, setInvestments] = useStore<Investment[]>("fin:invest", []);
   const [goals, setGoals] = useStore<SavingsGoal[]>("fin:goals", []);
   const [currency, setCurrency] = useStore<string>("fin:currency", "$");
+  const [bills] = useStore<Bill[]>("fin:bills", []);
+  const [debts] = useStore<Debt[]>("fin:debts", []);
 
   const now = new Date();
   const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -110,6 +125,14 @@ function FinancePage() {
     investments.reduce((s, i) => s + i.shares * i.current, 0);
   const budgetTotal = budget.reduce((s, b) => s + b.monthly, 0);
   const savingsRate = totalInc > 0 ? (totalInc - totalExp) / totalInc : 0;
+  const fixedMonthly = bills.reduce(
+    (s, b) => s + (b.cadence === "Yearly" ? b.amount / 12 : b.amount),
+    0,
+  );
+  const liquid = accounts
+    .filter((a) => a.type !== "Investment")
+    .reduce((s, a) => s + a.balance, 0);
+  const totalDebt = debts.reduce((s, d) => s + d.balance, 0);
 
   const fmt = (n: number) => `${currency}${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
@@ -133,11 +156,12 @@ function FinancePage() {
         </select>
       </header>
 
-      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-7">
-        {(["Overview", "Year", "Budget", "Expenses", "Income", "Savings", "Investments"] as const).map((t) => (
-          <PillToggle key={t} active={tab === t} onClick={() => setTab(t)} label={t} />
-        ))}
-      </div>
+      <ModuleTabs tabs={FIN_TABS} active={tab} onChange={setTab} ariaLabel="Finance sections" />
+
+      {tab === "Bills" && <BillsSection fmt={fmt} currency={currency} />}
+      {tab === "Debts" && <DebtsSection fmt={fmt} currency={currency} />}
+      {tab === "Zakat" && <ZakatSection fmt={fmt} currency={currency} />}
+
 
       {tab === "Overview" && (
         <>
