@@ -192,6 +192,42 @@ function FinancePage() {
             </div>
           </SectionCard>
 
+          <HealthScore
+            income={totalInc}
+            expenses={totalExp}
+            fixed={fixedMonthly}
+            liquid={liquid}
+            debt={totalDebt}
+            savingsRate={savingsRate}
+            fmt={fmt}
+          />
+
+          <RuleSplit income={totalInc} fmt={fmt} />
+
+          <SectionCard title="Fixed vs variable">
+            <div className="flex justify-between text-sm">
+              <span>Fixed commitments (bills)</span>
+              <span className="font-semibold tabular-nums">{fmt(fixedMonthly)}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>Variable spend this month</span>
+              <span className="font-semibold tabular-nums">
+                {fmt(Math.max(0, totalExp - fixedMonthly))}
+              </span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span>Safe-to-spend left</span>
+              <span
+                className={`font-semibold tabular-nums ${
+                  totalInc - totalExp - fixedMonthly >= 0 ? "text-success" : "text-destructive"
+                }`}
+              >
+                {fmt(totalInc - totalExp)}
+              </span>
+            </div>
+          </SectionCard>
+
+
           <SectionCard title="Treasury projection (12 months)">
             <p className="text-xs text-muted-foreground">
               Based on this month's net cash flow, forecasting linear growth.
