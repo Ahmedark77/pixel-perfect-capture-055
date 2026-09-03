@@ -137,7 +137,7 @@ function FinancePage() {
   const fmt = (n: number) => `${currency}${n.toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
   return (
-    <div className="px-5 py-6 space-y-5">
+    <div className="px-5 py-4 space-y-5">
       <header className="flex items-start justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold">Finance</h1>
@@ -165,7 +165,7 @@ function FinancePage() {
 
       {tab === "Overview" && (
         <>
-          <section className="grid grid-cols-2 gap-3">
+          <section className="grid grid-cols-2 gap-1.5">
             <BigStat icon={<Wallet className="h-4 w-4" />} label="Net worth" value={fmt(netWorth)} tone="primary" />
             <BigStat icon={<PiggyBank className="h-4 w-4" />} label="Savings rate" value={`${Math.round(savingsRate * 100)}%`} tone={savingsRate >= 0.2 ? "success" : "warn"} />
             <BigStat icon={<TrendingUp className="h-4 w-4" />} label="Month income" value={fmt(totalInc)} tone="success" />
@@ -293,8 +293,8 @@ function FinancePage() {
               const pct = b.monthly > 0 ? spent / b.monthly : 0;
               const overspent = pct > 1;
               return (
-                <li key={b.id} className="rounded-xl border border-border bg-card p-3">
-                  <div className="flex items-start justify-between gap-2">
+                <li key={b.id} className="rounded-xl border border-border bg-card p-2">
+                  <div className="flex items-start justify-between gap-1.5">
                     <input
                       value={b.name}
                       onChange={(e) =>
@@ -316,7 +316,7 @@ function FinancePage() {
                     </button>
                   </div>
 
-                  <div className="mt-2 flex items-center justify-between gap-2">
+                  <div className="mt-2 flex items-center justify-between gap-1.5">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between text-[11px]">
                         <span className={`truncate tabular-nums ${overspent ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
@@ -407,12 +407,12 @@ function BigStat({
         ? "text-destructive"
         : "text-primary";
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className={`flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground`}>
+    <div className="rounded-2xl border border-border bg-card p-2">
+      <div className={`flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground`}>
         <span className={color}>{icon}</span>
         {label}
       </div>
-      <div className={`mt-1 font-display text-2xl font-bold ${color}`}>{value}</div>
+      <div className={`mt-1 font-display text-xl font-bold ${color}`}>{value}</div>
     </div>
   );
 }
@@ -429,7 +429,7 @@ function AccountRow({
   onDelete: () => void;
 }) {
   return (
-    <li className="flex items-center gap-2 rounded-xl border border-border bg-background p-3">
+    <li className="flex items-center gap-1.5 rounded-xl border border-border bg-background p-2">
       <input
         value={a.name}
         onChange={(e) => onEdit({ name: e.target.value })}
@@ -529,7 +529,7 @@ function ExpensesSection({
   return (
     <>
       <SectionCard title="Log expense">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[100px_1fr_1fr_1fr_auto]">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-[100px_1fr_1fr_1fr_auto]">
           <input
             type="date"
             value={date}
@@ -568,7 +568,7 @@ function ExpensesSection({
               <option key={k}>{k}</option>
             ))}
           </select>
-          <label className="flex items-center gap-2 rounded-md border border-input bg-background px-2 py-2 text-xs">
+          <label className="flex items-center gap-1.5 rounded-md border border-input bg-background px-2 py-2 text-xs">
             <input
               type="checkbox"
               checked={recurring}
@@ -611,7 +611,7 @@ function ExpensesSection({
           />
         }
       >
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-1.5">
           <BigStat icon={<TrendingDown className="h-4 w-4" />} label="Total" value={fmt(monthTotal)} tone="warn" />
           <BigStat icon={<TrendingDown className="h-4 w-4" />} label="Recurring" value={fmt(recurringTotal)} tone="primary" />
           <BigStat icon={<Wallet className="h-4 w-4" />} label="Entries" value={String(inMonth.length)} tone="primary" />
@@ -650,7 +650,7 @@ function ExpensesSection({
                     {e.recurring ? " · recurring" : ""}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <span className="font-semibold text-destructive">−{fmt(e.amount)}</span>
                   <button
                     onClick={() => setExpenses((l) => l.filter((x) => x.id !== e.id))}
@@ -687,7 +687,7 @@ function IncomeSection({
   return (
     <>
       <SectionCard title="Log income">
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-[100px_1fr_1fr_auto]">
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-[100px_1fr_1fr_auto]">
           <input
             type="date"
             value={date}
@@ -735,7 +735,7 @@ function IncomeSection({
                   <div className="font-medium">{e.source}</div>
                   <div className="text-xs text-muted-foreground">{e.date}</div>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <span className="font-semibold text-success">+{fmt(e.amount)}</span>
                   <button
                     onClick={() => setIncomes((l) => l.filter((x) => x.id !== e.id))}
@@ -775,7 +775,7 @@ function SavingsSection({
 
   return (
     <>
-    <section className="grid grid-cols-2 gap-2">
+    <section className="grid grid-cols-2 gap-1.5">
       <BigStat icon={<PiggyBank className="h-4 w-4" />} label="Saved" value={fmt(totalSaved)} tone="success" />
       <BigStat icon={<Wallet className="h-4 w-4" />} label="Target" value={fmt(totalTarget)} tone="primary" />
       <BigStat icon={<TrendingUp className="h-4 w-4" />} label="Monthly plan" value={fmt(monthlyPlan)} tone="primary" />
@@ -851,8 +851,8 @@ function SavingsSection({
           {goals.map((g) => {
             const pct = g.target > 0 ? g.saved / g.target : 0;
             return (
-              <li key={g.id} className="rounded-xl border border-border bg-background p-3">
-                <div className="flex items-center gap-2">
+              <li key={g.id} className="rounded-xl border border-border bg-background p-2">
+                <div className="flex items-center gap-1.5">
                   <input
                     value={g.name}
                     onChange={(e) =>
@@ -872,7 +872,7 @@ function SavingsSection({
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
-                <div className="mt-2 flex items-center gap-2 text-xs">
+                <div className="mt-2 flex items-center gap-1.5 text-xs">
                   <span className="text-muted-foreground">{currency}</span>
                   <input
                     type="number"
@@ -891,7 +891,7 @@ function SavingsSection({
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--ring-track)]">
                   <div className="h-full bg-primary" style={{ width: `${Math.min(100, pct * 100)}%` }} />
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2">
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
                   <label className="flex flex-col gap-1 text-[10px] uppercase tracking-wider text-muted-foreground">
                     Monthly plan ({currency})
                     <input
@@ -968,7 +968,7 @@ function BreakdownBars({
         const pct = total > 0 ? amount / total : 0;
         return (
           <li key={label}>
-            <div className="flex items-baseline justify-between gap-2 text-xs">
+            <div className="flex items-baseline justify-between gap-1.5 text-xs">
               <span className="min-w-0 truncate">{label}</span>
               <span className="shrink-0 tabular-nums text-muted-foreground">
                 {fmt(amount)} · {Math.round(pct * 100)}%
@@ -1033,7 +1033,7 @@ function YearSection({
 
   return (
     <>
-      <section className="grid grid-cols-2 gap-2">
+      <section className="grid grid-cols-2 gap-1.5">
         <BigStat icon={<TrendingUp className="h-4 w-4" />} label={`Earnings ${year}`} value={fmt(totalInc)} tone="success" />
         <BigStat icon={<TrendingDown className="h-4 w-4" />} label={`Expenses ${year}`} value={fmt(totalExp)} tone="warn" />
         <BigStat icon={<Wallet className="h-4 w-4" />} label="Net saved" value={fmt(net)} tone={net >= 0 ? "success" : "warn"} />
@@ -1065,7 +1065,7 @@ function YearSection({
             const mNet = m.inc - m.exp;
             return (
               <li key={m.key} className="rounded-xl border border-border bg-background p-2.5">
-                <div className="flex items-baseline justify-between gap-2 text-xs">
+                <div className="flex items-baseline justify-between gap-1.5 text-xs">
                   <span className="font-semibold uppercase tracking-wider">{m.label}</span>
                   <span className={`shrink-0 tabular-nums font-semibold ${mNet >= 0 ? "text-success" : "text-destructive"}`}>
                     {mNet >= 0 ? "+" : "−"}
@@ -1073,7 +1073,7 @@ function YearSection({
                   </span>
                 </div>
                 <div className="mt-1.5 space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <span className="w-10 shrink-0 text-[10px] uppercase text-muted-foreground">In</span>
                     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--ring-track)]">
                       <div className="h-full bg-success" style={{ width: `${(m.inc / max) * 100}%` }} />
@@ -1082,7 +1082,7 @@ function YearSection({
                       {fmt(m.inc)}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <span className="w-10 shrink-0 text-[10px] uppercase text-muted-foreground">Out</span>
                     <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--ring-track)]">
                       <div className="h-full bg-destructive" style={{ width: `${(m.exp / max) * 100}%` }} />
@@ -1099,7 +1099,7 @@ function YearSection({
       </SectionCard>
 
       <SectionCard title={`Year stats · ${year}`}>
-        <div className="grid grid-cols-2 gap-2 text-sm">
+        <div className="grid grid-cols-2 gap-1.5 text-sm">
           <Row label="Months with data" value={String(active.length)} />
           <Row label="Avg income / mo" value={fmt(avgInc)} />
           <Row label="Avg expenses / mo" value={fmt(avgExp)} />
@@ -1137,7 +1137,7 @@ function InvestmentsSection({
 
   return (
     <>
-      <section className="grid grid-cols-3 gap-2">
+      <section className="grid grid-cols-3 gap-1.5">
         <BigStat icon={<LineChart className="h-4 w-4" />} label="Portfolio" value={fmt(totalValue)} tone="primary" />
         <BigStat icon={<TrendingUp className="h-4 w-4" />} label="Cost basis" value={fmt(totalCost)} tone="primary" />
         <BigStat
@@ -1175,8 +1175,8 @@ function InvestmentsSection({
               const cost = i.shares * i.avgPrice;
               const g = value - cost;
               return (
-                <li key={i.id} className="rounded-xl border border-border bg-background p-3">
-                  <div className="flex items-center gap-2">
+                <li key={i.id} className="rounded-xl border border-border bg-background p-2">
+                  <div className="flex items-center gap-1.5">
                     <input
                       value={i.symbol}
                       onChange={(e) =>
@@ -1207,7 +1207,7 @@ function InvestmentsSection({
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
+                  <div className="mt-2 grid grid-cols-3 gap-1.5 text-xs">
                     {(["shares", "avgPrice", "current"] as const).map((k) => (
                       <label key={k} className="flex flex-col gap-1">
                         <span className="text-muted-foreground">
