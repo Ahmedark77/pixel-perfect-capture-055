@@ -215,7 +215,7 @@ function Legend() {
 function SpecialBadge({ s }: { s: SpecialDay }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
-      {SPECIAL_EMOJI[s.kind]} {s.label}
+      {SPECIAL_EMOJI[s.kind] ?? "⭐"} {s.label}
     </span>
   );
 }
@@ -752,7 +752,7 @@ function MonthView({
                 <span className="text-[8px] uppercase opacity-80">{type[0]}</span>
                 {sp.length > 0 && (
                   <span className="absolute right-0.5 top-0.5 text-[9px] leading-none">
-                    {SPECIAL_EMOJI[sp[0].kind]}
+                    {SPECIAL_EMOJI[sp[0].kind] ?? "⭐"}
                   </span>
                 )}
                 {has && <span className="absolute bottom-1 h-1 w-1 rounded-full bg-current" />}
@@ -779,7 +779,7 @@ function MonthView({
                   className="flex items-center justify-between rounded-md border border-border bg-background px-3 py-2"
                 >
                   <span>
-                    {SPECIAL_EMOJI[s.kind]} <span className="font-medium">{s.label}</span>
+                    {SPECIAL_EMOJI[s.kind] ?? "⭐"} <span className="font-medium">{s.label}</span>
                   </span>
                   <span className="text-xs text-muted-foreground">
                     {date.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" })}
@@ -869,7 +869,7 @@ function SpecialDays({
                 className="flex items-center justify-between gap-2 rounded-md border border-border bg-background px-3 py-2"
               >
                 <span className="min-w-0">
-                  {SPECIAL_EMOJI[s.kind]} <span className="font-medium">{s.label}</span>{" "}
+                  {SPECIAL_EMOJI[s.kind] ?? "⭐"} <span className="font-medium">{s.label}</span>{" "}
                   <span className="text-muted-foreground">
                     · {s.date}
                     {s.yearly ? " · yearly" : ""}

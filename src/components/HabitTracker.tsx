@@ -139,10 +139,10 @@ export function HabitTracker({
       </div>
 
       <div className="mt-3 overflow-x-auto">
-        <div className="min-w-[420px]">
+        <div className="min-w-[300px]">
           <div
             className="grid items-center gap-1 pb-1"
-            style={{ gridTemplateColumns: `minmax(96px,1fr) repeat(${window}, minmax(0,1fr)) 46px` }}
+            style={{ gridTemplateColumns: `minmax(72px,1fr) repeat(${window}, minmax(0,1fr)) 46px` }}
           >
             <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Habit</span>
             {days.map((d) => (
@@ -166,7 +166,7 @@ export function HabitTracker({
                 key={habit.id}
                 className="grid items-center gap-1"
                 style={{
-                  gridTemplateColumns: `minmax(96px,1fr) repeat(${window}, minmax(0,1fr)) 46px`,
+                  gridTemplateColumns: `minmax(72px,1fr) repeat(${window}, minmax(0,1fr)) 46px`,
                 }}
               >
                 <div className="min-w-0 pr-2">
