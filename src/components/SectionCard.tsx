@@ -12,8 +12,8 @@ export function SectionCard({
   right?: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border bg-card p-4">
-      <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+    <section className="rounded-2xl border border-border bg-card p-3">
+      <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
         <h2 className="min-w-0 truncate font-display text-lg font-semibold">{title}</h2>
         <div className="flex shrink-0 items-center gap-2">
           {right}

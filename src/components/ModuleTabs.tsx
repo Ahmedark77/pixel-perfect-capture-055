@@ -29,7 +29,7 @@ export function ModuleTabs<T extends string>({
       aria-label={ariaLabel}
       className="sticky top-[calc(max(env(safe-area-inset-top),0.75rem)+3rem)] z-30 -mx-5 border-y border-border/70 bg-background/85 px-5 py-2 shadow-[0_10px_30px_-24px_var(--color-navy)] backdrop-blur-xl"
     >
-      <div className="no-scrollbar flex snap-x gap-1.5 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1.5">
+      <div className="no-scrollbar flex snap-x gap-1 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const selected = active === tab.id;
@@ -40,7 +40,7 @@ export function ModuleTabs<T extends string>({
               aria-selected={selected}
               onClick={() => onChange(tab.id)}
               className={cn(
-                "flex min-h-10 shrink-0 snap-start items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all",
+                "flex min-h-9 shrink-0 snap-start items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all",
                 selected
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",

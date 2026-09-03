@@ -135,7 +135,7 @@ export function BillsSection({ fmt, currency }: { fmt: Fmt; currency: string }) 
               return (
                 <li
                   key={b.id}
-                  className="flex items-center gap-3 rounded-xl border border-border bg-background p-3"
+                  className="flex items-center gap-2 rounded-xl border border-border bg-background p-2"
                 >
                   <CalendarClock
                     className={cn("h-4 w-4 shrink-0", dd <= 3 ? "text-destructive" : "text-primary")}
@@ -263,7 +263,7 @@ export function DebtsSection({ fmt, currency }: { fmt: Fmt; currency: string }) 
           </div>
         </div>
         {focus && (
-          <div className="rounded-xl border border-primary/40 bg-primary/10 p-3 text-sm">
+          <div className="rounded-xl border border-primary/40 bg-primary/10 p-2 text-sm">
             <div className="text-[10px] font-semibold uppercase tracking-wider text-primary">
               Attack first
             </div>
@@ -322,7 +322,7 @@ export function DebtsSection({ fmt, currency }: { fmt: Fmt; currency: string }) 
             {ordered.map((d, i) => (
               <li
                 key={d.id}
-                className="flex items-center gap-3 rounded-xl border border-border bg-background p-3"
+                className="flex items-center gap-2 rounded-xl border border-border bg-background p-2"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[11px] font-bold text-primary">
                   {i + 1}
@@ -486,14 +486,14 @@ export function HealthScore({
 
   return (
     <SectionCard title="Financial health">
-      <div className="flex items-center gap-3">
-        <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
-          <svg viewBox="0 0 36 36" className="h-16 w-16 -rotate-90">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--ring-track)" strokeWidth="4" />
+      <div className="flex items-center gap-2">
+        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
+          <svg viewBox="0 0 36 36" className="h-14 w-14 -rotate-90">
+            <circle cx="18" cy="18" r="13" fill="none" stroke="var(--ring-track)" strokeWidth="4" />
             <circle
               cx="18"
               cy="18"
-              r="15"
+              r="13"
               fill="none"
               stroke="var(--color-primary)"
               strokeWidth="4"
@@ -501,7 +501,7 @@ export function HealthScore({
               strokeDasharray={`${(score / 100) * 94.2} 94.2`}
             />
           </svg>
-          <span className="absolute font-display text-lg font-bold tabular-nums">{score}</span>
+          <span className="absolute font-display text-base font-bold tabular-nums">{score}</span>
         </div>
         <div className="min-w-0 text-sm">
           <div className="font-semibold">
@@ -563,11 +563,11 @@ function Tile({
   tone?: "plain" | "ok" | "warn";
 }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-3">
+    <div className="rounded-xl border border-border bg-card p-2">
       <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
       <div
         className={cn(
-          "font-display text-lg font-bold tabular-nums",
+          "font-display text-base font-bold tabular-nums",
           tone === "warn" && "text-destructive",
           tone === "ok" && "text-success",
         )}
