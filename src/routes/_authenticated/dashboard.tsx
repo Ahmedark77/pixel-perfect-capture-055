@@ -428,6 +428,8 @@ function Dashboard() {
         </BentoCard>
       </div>
 
+      <DataControls />
+
       <p className="text-center text-[10px] text-muted-foreground">
         Your data is saved on this device · persists between sessions.
       </p>
