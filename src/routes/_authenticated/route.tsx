@@ -4,6 +4,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { Moon, Sun } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated")({
+  ssr: false,
   component: Shell,
 });
 

@@ -104,6 +104,14 @@ type MemorisationPlan = {
   doneAyahs: number;
 };
 
+/** Canonical surah coverage for each Juz; boundary surahs can appear in two Juz. */
+const JUZ_SURAH_RANGES = [
+  [1, 2], [2, 2], [2, 3], [3, 4], [4, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9],
+  [9, 11], [11, 12], [12, 14], [15, 16], [17, 18], [18, 20], [21, 22], [23, 25],
+  [25, 27], [27, 29], [29, 33], [33, 36], [36, 39], [39, 41], [41, 45], [46, 51],
+  [51, 57], [58, 66], [67, 77], [78, 114],
+] as const;
+
 const DEFAULT_ADHKAR: AdhkarItem[] = [
   { id: "subhanallah", name: "SubhanAllah", target: 33 },
   { id: "alhamdulillah", name: "Alhamdulillah", target: 33 },
@@ -498,6 +506,7 @@ function QuranSection({
   const [joinedChallenges, setJoinedChallenges] = useStore<Record<string, boolean>>("muslim:quranChallenges", {});
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<"All" | "Reading" | "Revision" | "Memorisation">("All");
+  const [selectedJuz, setSelectedJuz] = useState(1);
   const [planSurah, setPlanSurah] = useState(1);
   const [fromAyah, setFromAyah] = useState(1);
   const [toAyah, setToAyah] = useState(7);
@@ -524,7 +533,9 @@ function QuranSection({
     return { read, revised, memorised, memorisedAyahs };
   }, [progress]);
 
+  const [juzStart, juzEnd] = JUZ_SURAH_RANGES[selectedJuz - 1];
   const visibleSurahs = SURAHS.filter((surah) => {
+    if (surah.id < juzStart || surah.id > juzEnd) return false;
     const p = progress[surah.id];
     const matchesQuery =
       !query.trim() ||
@@ -726,6 +737,33 @@ function QuranSection({
       </SectionCard>
 
       <SectionCard title="Surah tracker · all 114">
+        <div className="-mx-1 overflow-x-auto px-1 pb-1">
+          <div className="flex w-max gap-1.5" role="tablist" aria-label="Quran Juz selector">
+            {JUZ_SURAH_RANGES.map(([start, end], index) => {
+              const juz = index + 1;
+              const range = SURAHS.filter((surah) => surah.id >= start && surah.id <= end);
+              const completed = range.filter((surah) => progress[surah.id]?.read).length;
+              return (
+                <button
+                  key={juz}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedJuz === juz}
+                  onClick={() => setSelectedJuz(juz)}
+                  className={cn(
+                    "h-11 min-w-16 shrink-0 rounded-xl border px-2 text-xs font-semibold",
+                    selectedJuz === juz
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-muted-foreground hover:bg-accent",
+                  )}
+                >
+                  <span className="block">Juz {juz}</span>
+                  <span className="block text-[9px] font-normal opacity-75">{completed}/{range.length} read</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_170px]">
           <label className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -743,7 +781,11 @@ function QuranSection({
           </select>
         </div>
 
-        <div className="space-y-2">
+        <div className="max-h-[34rem] space-y-2 overflow-y-auto overscroll-contain pr-1 [scrollbar-gutter:stable]">
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card/95 py-2 text-xs backdrop-blur">
+            <span className="font-semibold">Juz {selectedJuz}</span>
+            <span className="text-muted-foreground">Surahs {juzStart}–{juzEnd} · {visibleSurahs.length} shown</span>
+          </div>
           {visibleSurahs.map((surah) => {
             const p = progress[surah.id] || {};
             const memorisedAyahs = p.memorised ? surah.ayahs : Math.min(surah.ayahs, p.memorisedAyahs || 0);
@@ -810,6 +852,9 @@ function QuranSection({
               </article>
             );
           })}
+          {visibleSurahs.length === 0 && (
+            <p className="py-8 text-center text-sm text-muted-foreground">No surahs match this filter in Juz {selectedJuz}.</p>
+          )}
         </div>
       </SectionCard>
     </>
