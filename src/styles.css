@@ -63,8 +63,8 @@
   --navy: #12305a;
   --navy-2: #0d2244;
   --navy-3: #071528;
-  --indigo: #2f6fb0;
-  --indigo-glow: #6aa9dd;
+  --indigo: #456b95;
+  --indigo-glow: #7899bd;
 
   --background: #eef2f6;
   --foreground: #0b1c33;
@@ -74,14 +74,14 @@
   --popover: #ffffff;
   --popover-foreground: #0b1c33;
 
-  --primary: #1c4b83;
+  --primary: #315f91;
   --primary-foreground: #f5f9fd;
   --secondary: #dde5ee;
   --secondary-foreground: #0d2244;
 
   --muted: #e6ecf3;
   --muted-foreground: #58697d;
-  --accent: #c9d7e6;
+  --accent: #cad8e7;
   --accent-foreground: #12305a;
 
   --destructive: #dc4b4b;
@@ -91,21 +91,21 @@
 
   --border: #cbd6e2;
   --input: #cbd6e2;
-  --ring: #2f6fb0;
+  --ring: #456b95;
   --ring-track: #dbe4ee;
 
   --schedule-office: #12305a;
-  --schedule-wfh: #2f6fb0;
-  --schedule-weekend: #9dc3e3;
+  --schedule-wfh: #456b95;
+  --schedule-weekend: #7899bd;
 }
 
 .dark {
   /* Ink Navy — dark mode (default) */
-  --navy: #8ec2ec;
+  --navy: #87a6c7;
   --navy-2: #113058;
   --navy-3: #0b2043;
   --indigo: #6082a4;
-  --indigo-glow: #a9d2f2;
+  --indigo-glow: #9db4ce;
 
   --background: #060f1f;
   --foreground: #e8eef5;
@@ -122,7 +122,7 @@
 
   --muted: #16294a;
   --muted-foreground: #9db0c6;
-  --accent: #1c3a63;
+  --accent: #1b3556;
   --accent-foreground: #eaf2fa;
 
   --destructive: #f8878a;
@@ -132,12 +132,12 @@
 
   --border: rgba(170, 200, 230, 0.16);
   --input: rgba(170, 200, 230, 0.22);
-  --ring: #6aa9dd;
+  --ring: #7899bd;
   --ring-track: rgba(170, 200, 230, 0.12);
 
-  --schedule-office: #4d86c0;
-  --schedule-wfh: #6aa9dd;
-  --schedule-weekend: #b9d4ea;
+  --schedule-office: #426d9c;
+  --schedule-wfh: #6082a4;
+  --schedule-weekend: #9db4ce;
 }
 
 @layer base {

@@ -661,31 +661,36 @@ function SkillsSection() {
           />
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {(["All", ...SKILL_CATEGORIES] as const).map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${
-                cat === c
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-muted-foreground"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+        <div className="-mx-1 overflow-x-auto px-1 pb-1">
+          <div className="flex w-max gap-1.5" role="tablist" aria-label="Skill categories">
+            {(["All", ...SKILL_CATEGORIES] as const).map((c) => (
+              <button
+                key={c}
+                onClick={() => setCat(c)}
+                role="tab"
+                aria-selected={cat === c}
+                className={`h-8 shrink-0 rounded-full border px-3 text-[11px] font-medium ${
+                  cat === c
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background text-muted-foreground"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <ul className="flex flex-wrap gap-1.5">
+        <ul className="max-h-48 space-y-1.5 overflow-y-auto overscroll-contain pr-1 [scrollbar-gutter:stable]">
           {suggestions.slice(0, 24).map((s) => (
             <li key={s.name}>
               <button
                 onClick={() => add(s.name, s.category)}
-                className="inline-flex items-center gap-1 rounded-lg border border-dashed border-border bg-background px-2.5 py-1.5 text-xs hover:border-primary hover:bg-primary/5"
+                className="flex w-full items-center gap-2 rounded-lg border border-dashed border-border bg-background px-2.5 py-2 text-left text-xs hover:border-primary hover:bg-primary/5"
               >
                 <Plus className="h-3 w-3 text-primary" />
-                <span>{s.name}</span>
+                <span className="min-w-0 flex-1">{s.name}</span>
+                <span className="shrink-0 text-[9px] text-muted-foreground">{s.category}</span>
               </button>
             </li>
           ))}
@@ -705,7 +710,7 @@ function SkillsSection() {
           title={`My skills · ${skills.length}`}
           onReset={() => setPractice({})}
         >
-          <ul className="space-y-2.5">
+          <ul className="max-h-[32rem] space-y-2.5 overflow-y-auto overscroll-contain pr-1 [scrollbar-gutter:stable]">
             {skills.map((s) => (
               <li key={s.id} className="rounded-xl border border-border bg-background p-3">
                 <div className="flex items-start gap-2">

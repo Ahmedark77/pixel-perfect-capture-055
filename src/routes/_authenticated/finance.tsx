@@ -222,7 +222,7 @@ function FinancePage() {
                   totalInc - totalExp - fixedMonthly >= 0 ? "text-success" : "text-destructive"
                 }`}
               >
-                {fmt(totalInc - totalExp)}
+                {fmt(totalInc - totalExp - fixedMonthly)}
               </span>
             </div>
           </SectionCard>
@@ -259,7 +259,7 @@ function FinancePage() {
                   { id: uid(), name: "New account", type: "Bank", balance: 0 },
                 ])
               }
-              className="mt-3 inline-flex items-center gap-1 rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground"
+              className="mt-3 inline-flex w-full items-center justify-center gap-1 rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground sm:w-auto"
             >
               <Plus className="h-3 w-3" /> Add account
             </button>
@@ -429,30 +429,27 @@ function AccountRow({
   onDelete: () => void;
 }) {
   return (
-    <li className="flex items-center gap-1.5 rounded-xl border border-border bg-background p-2">
-      <input
-        value={a.name}
-        onChange={(e) => onEdit({ name: e.target.value })}
-        className="flex-1 rounded-md border border-input bg-background px-2 py-1 text-sm font-medium"
-      />
-      <select
-        value={a.type}
-        onChange={(e) => onEdit({ type: e.target.value as Account["type"] })}
-        className="rounded-md border border-input bg-background px-1 py-1 text-xs"
-      >
-        {["Cash", "Bank", "Savings", "Investment"].map((t) => (
-          <option key={t}>{t}</option>
-        ))}
-      </select>
-      <input
-        type="number"
-        value={a.balance || ""}
-        onChange={(e) => onEdit({ balance: Number(e.target.value) || 0 })}
-        className="w-28 rounded-md border border-input bg-background px-2 py-1 text-right text-sm"
-      />
-      <button onClick={onDelete} className="text-destructive">
-        <Trash2 className="h-4 w-4" />
-      </button>
+    <li className="rounded-xl border border-border bg-background p-3">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_2.5rem] gap-2 sm:grid-cols-[minmax(0,1.4fr)_minmax(7rem,.7fr)_minmax(8rem,.8fr)_2.5rem] sm:items-end">
+        <label className="min-w-0">
+          <span className="mb-1 block text-[10px] font-semibold uppercase text-muted-foreground">Account</span>
+          <input value={a.name} onChange={(e) => onEdit({ name: e.target.value })} className="h-10 w-full min-w-0 rounded-md border border-input bg-card px-3 text-sm font-medium" />
+        </label>
+        <button onClick={onDelete} aria-label={`Delete ${a.name}`} className="mt-5 grid h-10 w-10 place-items-center rounded-md text-destructive hover:bg-destructive/10 sm:order-last">
+          <Trash2 className="h-4 w-4" />
+        </button>
+        <label className="min-w-0">
+          <span className="mb-1 block text-[10px] font-semibold uppercase text-muted-foreground">Type</span>
+          <select value={a.type} onChange={(e) => onEdit({ type: e.target.value as Account["type"] })} className="h-10 w-full min-w-0 rounded-md border border-input bg-card px-2 text-sm">
+            {["Cash", "Bank", "Savings", "Investment"].map((t) => <option key={t}>{t}</option>)}
+          </select>
+        </label>
+        <label className="min-w-0">
+          <span className="mb-1 block text-[10px] font-semibold uppercase text-muted-foreground">Balance</span>
+          <input type="number" inputMode="decimal" value={a.balance || ""} onFocus={(e) => e.target.select()} onChange={(e) => onEdit({ balance: Number(e.target.value) || 0 })} className="h-10 w-full min-w-0 rounded-md border border-input bg-card px-3 text-right text-sm font-semibold tabular-nums" />
+        </label>
+      </div>
+      <p className="mt-2 text-right text-xs font-semibold tabular-nums text-primary">{fmt(a.balance)}</p>
     </li>
   );
 }
