@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           total_pages: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           created_at?: string
@@ -93,6 +95,7 @@ export type Database = {
           sort_order: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           category?: string
@@ -138,6 +141,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asr?: boolean
           book_pages?: number
@@ -190,18 +194,19 @@ export type Database = {
           created_at: string
           entry_date: string
           id: string
-          meals: Json
+          meals: NonNullable<Json>
           protein_g: number
           updated_at: string
           user_id: string
           water_ml: number
         }
+        ComputedFields: never
         Insert: {
           calories?: number
           created_at?: string
           entry_date: string
           id?: string
-          meals?: Json
+          meals?: NonNullable<Json>
           protein_g?: number
           updated_at?: string
           user_id: string
@@ -212,7 +217,7 @@ export type Database = {
           created_at?: string
           entry_date?: string
           id?: string
-          meals?: Json
+          meals?: NonNullable<Json>
           protein_g?: number
           updated_at?: string
           user_id?: string
@@ -242,6 +247,7 @@ export type Database = {
           water_target_ml: number
           weight_kg: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dhikr_target?: number
@@ -294,10 +300,11 @@ export type Database = {
           name: string
           progress: number
           status: string
-          tasks: Json
+          tasks: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -305,7 +312,7 @@ export type Database = {
           name: string
           progress?: number
           status?: string
-          tasks?: Json
+          tasks?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -316,7 +323,7 @@ export type Database = {
           name?: string
           progress?: number
           status?: string
-          tasks?: Json
+          tasks?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -331,6 +338,7 @@ export type Database = {
           text: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           created_at?: string
@@ -355,17 +363,18 @@ export type Database = {
           id: string
           progress: number
           sort_order: number
-          subjects: Json
+          subjects: NonNullable<Json>
           title: string
           user_id: string
           week_range: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           progress?: number
           sort_order?: number
-          subjects?: Json
+          subjects?: NonNullable<Json>
           title: string
           user_id: string
           week_range?: string | null
@@ -375,7 +384,7 @@ export type Database = {
           id?: string
           progress?: number
           sort_order?: number
-          subjects?: Json
+          subjects?: NonNullable<Json>
           title?: string
           user_id?: string
           week_range?: string | null
@@ -394,6 +403,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -426,6 +436,7 @@ export type Database = {
           minutes: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_date: string
@@ -452,6 +463,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -482,6 +494,7 @@ export type Database = {
           notes: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_date: string
@@ -506,7 +519,7 @@ export type Database = {
         Row: {
           created_at: string
           entry_date: string
-          exercises: Json
+          exercises: NonNullable<Json>
           id: string
           indoor_done: boolean
           notes: string | null
@@ -515,10 +528,11 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_date: string
-          exercises?: Json
+          exercises?: NonNullable<Json>
           id?: string
           indoor_done?: boolean
           notes?: string | null
@@ -530,7 +544,7 @@ export type Database = {
         Update: {
           created_at?: string
           entry_date?: string
-          exercises?: Json
+          exercises?: NonNullable<Json>
           id?: string
           indoor_done?: boolean
           notes?: string | null
