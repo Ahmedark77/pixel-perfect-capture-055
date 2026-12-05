@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useState } from "react";
 import { useStore, todayKey, uid, removeItem } from "@/lib/store";
 import { PillToggle, ResetButton, SectionCard } from "@/routes/_authenticated/muslim";
@@ -18,7 +19,7 @@ const DEFAULT_TASKS: Hard75Task[] = [
 
 export const Route = createFileRoute("/_authenticated/hard75")({
   ssr: false,
-  head: () => ({ meta: [{ title: "75 Hard — The Architect" }] }),
+  head: () => pageHead("75 Hard", "Track daily 75 Hard commitments and challenge progress in The Architect."),
   component: Hard75Page,
 });
 

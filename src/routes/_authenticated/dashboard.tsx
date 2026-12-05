@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { cn } from "@/lib/utils";
-import { useStore, todayKey, scheduleTypeToday } from "@/lib/store";
+import { useStore, todayKey, scheduleTypeToday, appKeys, removeItem } from "@/lib/store";
+import { pageHead } from "@/lib/page-head";
+import { Button } from "@/components/ui/button";
 import type { MuslimDay } from "@/routes/_authenticated/muslim";
 import type { NutritionDay, GymDay } from "@/routes/_authenticated/physical";
 import type { StudyDay } from "@/routes/_authenticated/knowledge";
@@ -23,7 +25,7 @@ import { ProgressRing } from "@/components/ProgressRing";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Dashboard — The Architect" }] }),
+  head: () => pageHead("Dashboard", "Your daily Architect overview for prayer, habits, health, projects, and financial progress."),
   component: Dashboard,
 });
 
@@ -431,7 +433,7 @@ function Dashboard() {
       <DataControls />
 
       <p className="text-center text-[10px] text-muted-foreground">
-        Your data is saved on this device · persists between sessions.
+        The Architect · Your private workspace
       </p>
     </div>
   );
@@ -633,17 +635,11 @@ function BentoCard({
   );
 }
 
-/** Fresh-start controls: wipe today's tracking or every stat on this device. */
+/** Fresh-start controls delete app records through the synchronized store. */
 function DataControls() {
   const wipe = (predicate: (key: string) => boolean, message: string) => {
     if (!confirm(message)) return;
-    const keys: string[] = [];
-    for (let i = 0; i < window.localStorage.length; i++) {
-      const k = window.localStorage.key(i);
-      if (k && predicate(k)) keys.push(k);
-    }
-    keys.forEach((k) => window.localStorage.removeItem(k));
-    window.location.reload();
+    appKeys().filter(predicate).forEach(removeItem);
   };
 
   const today = todayKey();
@@ -652,18 +648,18 @@ function DataControls() {
     <section className="rounded-3xl border border-border bg-card p-4">
       <h2 className="font-display text-lg font-semibold">Fresh start</h2>
       <p className="mt-1 text-xs text-muted-foreground">
-        Clear tracked data when you want to begin a clean run. Your theme choice is kept.
+        Resets apply across your devices. Your Google account and theme are kept.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button
+        <Button variant="outline"
           onClick={() =>
-            wipe((k) => k.includes(today), "Clear everything logged today?")
+            wipe((k) => k.includes(today), "Clear everything logged today across your devices?")
           }
           className="rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold hover:bg-accent"
         >
           Reset today
-        </button>
-        <button
+        </Button>
+        <Button variant="outline"
           onClick={() =>
             wipe(
               (k) => /^\d{4}-\d{2}-\d{2}$/.test(k.split(":").pop() ?? ""),
@@ -673,18 +669,18 @@ function DataControls() {
           className="rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold hover:bg-accent"
         >
           Reset all stats
-        </button>
-        <button
+        </Button>
+        <Button variant="destructive"
           onClick={() =>
             wipe(
-              (k) => !k.startsWith("theme:"),
-              "Erase ALL app data on this device? This cannot be undone.",
+              () => true,
+              "Erase ALL synced app records across your devices? This cannot be undone. Your Google account is kept.",
             )
           }
           className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs font-semibold text-destructive hover:bg-destructive/20"
         >
           Erase everything
-        </button>
+        </Button>
       </div>
     </section>
   );

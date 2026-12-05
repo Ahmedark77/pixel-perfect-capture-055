@@ -1,4 +1,23 @@
 import { useSyncExternalStore, useCallback } from "react";
+import { isAppKey } from "./sync-engine";
+
+let mutationSink: ((key: string, value: unknown, deleted: boolean) => void) | null = null;
+export function attachStoreSync(sink: typeof mutationSink) { mutationSink = sink; }
+export function applyCloudValue(key: string, value: unknown, deleted: boolean) {
+  if (typeof window === "undefined" || !isAppKey(key)) return;
+  if (deleted) window.localStorage.removeItem(key);
+  else window.localStorage.setItem(key, JSON.stringify(value));
+  emit();
+}
+export function appKeys(): string[] {
+  if (typeof window === "undefined") return [];
+  return Object.keys(window.localStorage).filter(isAppKey);
+}
+export function clearAppCache() {
+  appKeys().forEach((key) => window.localStorage.removeItem(key));
+  snapshotCache.clear();
+  emit();
+}
 
 const listeners = new Set<() => void>();
 function emit() {
@@ -22,10 +41,12 @@ function write<T>(key: string, value: T) {
   } catch {
     /* quota */
   }
+  mutationSink?.(key, value, false);
   emit();
 }
 
 if (typeof window !== "undefined") {
+  // The source tab queues the mutation; mirrored cache events must not re-upload it.
   window.addEventListener("storage", () => emit());
 }
 
@@ -85,6 +106,7 @@ export function setItem<T>(key: string, value: T) {
 export function removeItem(key: string) {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(key);
+  mutationSink?.(key, null, true);
   emit();
 }
 export function removeKeys(prefix: string) {
@@ -94,7 +116,10 @@ export function removeKeys(prefix: string) {
     const k = window.localStorage.key(i);
     if (k && k.startsWith(prefix)) toDelete.push(k);
   }
-  toDelete.forEach((k) => window.localStorage.removeItem(k));
+  toDelete.forEach((k) => {
+    window.localStorage.removeItem(k);
+    mutationSink?.(k, null, true);
+  });
   emit();
 }
 

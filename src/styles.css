@@ -54,9 +54,15 @@
   --color-schedule-office: var(--schedule-office);
   --color-schedule-wfh: var(--schedule-wfh);
   --color-schedule-weekend: var(--schedule-weekend);
+  --color-google-background: var(--google-background);
+  --color-google-foreground: var(--google-foreground);
+  --color-google-border: var(--google-border);
 }
 
 :root {
+  --google-background: #ffffff;
+  --google-foreground: #1f1f1f;
+  --google-border: #747775;
   --radius: 1rem;
 
   /* Ink Navy — light mode */
@@ -100,6 +106,9 @@
 }
 
 .dark {
+  --google-background: #131314;
+  --google-foreground: #e3e3e3;
+  --google-border: #8e918f;
   /* Ink Navy — dark mode (default) */
   --navy: #87a6c7;
   --navy-2: #113058;
@@ -155,6 +164,18 @@
   .font-display { font-family: var(--font-display); letter-spacing: -0.03em; }
   .font-arabic { font-family: var(--font-arabic); direction: rtl; }
 }
+
+.google-sign-in {
+  background: var(--google-background);
+  color: var(--google-foreground);
+  border: 1px solid var(--google-border);
+  padding-inline: 12px;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.google-sign-in:hover { background: var(--google-background); opacity: 0.9; }
 
 /* Prevent iOS Safari from auto-zooming when focusing form fields:
    any control below the 16px threshold triggers the zoom, so pin the

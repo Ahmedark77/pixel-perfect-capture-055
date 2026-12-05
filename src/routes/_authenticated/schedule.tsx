@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
 import { useStore, todayKey, removeItem, uid } from "@/lib/store";
 import { SectionCard } from "@/components/SectionCard";
@@ -129,12 +130,7 @@ const SCHEDULE_TABS: readonly ModuleTab<"24h" | "Week" | "Calendar" | "Special">
 
 export const Route = createFileRoute("/_authenticated/schedule")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Schedule — The Architect" },
-      { name: "description", content: "Plan your week: office days, WFH, weekends, appointments and a 24h routine." },
-    ],
-  }),
+  head: () => pageHead("Schedule", "Plan your week, appointments, special days, and daily routine in The Architect."),
   component: SchedulePage,
 });
 

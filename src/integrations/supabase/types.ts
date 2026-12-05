@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_state: {
+        Row: {
+          deleted: boolean
+          key: string
+          revision: number
+          updated_at: string
+          user_id: string
+          value: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          deleted?: boolean
+          key: string
+          revision?: number
+          updated_at?: string
+          user_id: string
+          value?: Json | null
+        }
+        Update: {
+          deleted?: boolean
+          key?: string
+          revision?: number
+          updated_at?: string
+          user_id?: string
+          value?: Json | null
+        }
+        Relationships: []
+      }
       books: {
         Row: {
           author: string | null
@@ -560,7 +588,28 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      save_app_state: {
+        Args: {
+          p_deleted: boolean
+          p_key: string
+          p_revision: number
+          p_value: Json
+        }
+        Returns: {
+          deleted: boolean
+          key: string
+          revision: number
+          updated_at: string
+          user_id: string
+          value: Json | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "app_state"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
       [_ in never]: never

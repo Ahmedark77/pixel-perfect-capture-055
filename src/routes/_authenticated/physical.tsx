@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
 import { useStore, todayKey, uid, removeItem } from "@/lib/store";
 import {
@@ -107,7 +108,7 @@ const SPLIT_TONE: Record<string, string> = {
 
 export const Route = createFileRoute("/_authenticated/physical")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Physical — The Architect" }] }),
+  head: () => pageHead("Physical", "Track workouts, nutrition, hydration, and physical goals in The Architect."),
   component: PhysicalPage,
 });
 

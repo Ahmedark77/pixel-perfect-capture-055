@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
 import { useStore, uid } from "@/lib/store";
 import { SectionCard } from "@/components/SectionCard";
@@ -98,16 +99,7 @@ function normalize(p: Partial<Project> | null | undefined): Project {
 
 export const Route = createFileRoute("/_authenticated/projects")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Projects — The Architect" },
-      {
-        name: "description",
-        content:
-          "Plan and execute projects end to end: canvas, business plan, research, strategy and execution steps.",
-      },
-    ],
-  }),
+  head: () => pageHead("Projects", "Plan projects end to end with canvas, research, strategy, and execution steps in The Architect."),
   component: ProjectsPage,
 });
 

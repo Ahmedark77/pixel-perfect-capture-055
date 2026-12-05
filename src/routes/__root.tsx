@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { AccountProvider } from "@/components/AccountProvider";
 
 function NotFoundComponent() {
   return (
@@ -88,8 +89,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "The Architect — Muslim productivity system" },
       { name: "twitter:description", content: "The Architect: a Muslim productivity system for prayer, adhkar, gym, nutrition, study, habits, projects, schedule, 75 Hard and quotes." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6c8e5c1e-9878-43e6-be82-69be34902dc0/id-preview-d130eb92--794ca038-71a0-40eb-a55d-6011463d2cd0.lovable.app-1785121494154.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/6c8e5c1e-9878-43e6-be82-69be34902dc0/id-preview-d130eb92--794ca038-71a0-40eb-a55d-6011463d2cd0.lovable.app-1785121494154.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -128,7 +127,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <AccountProvider><Outlet /></AccountProvider>
       <Toaster position="top-center" />
     </QueryClientProvider>
   );

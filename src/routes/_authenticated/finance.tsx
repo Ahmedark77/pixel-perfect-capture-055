@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
 import { useStore, uid } from "@/lib/store";
 import {
@@ -83,7 +84,7 @@ const DEFAULT_BUDGET: BudgetCategory[] = [
 
 export const Route = createFileRoute("/_authenticated/finance")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Finance — The Architect" }] }),
+  head: () => pageHead("Finance", "Manage accounts, budgets, expenses, income, savings, and financial plans in The Architect."),
   component: FinancePage,
 });
 

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useEffect, useRef, useState } from "react";
 import { useStore, todayKey, uid, removeItem } from "@/lib/store";
 import {
@@ -154,7 +155,7 @@ const ROADMAP_PRESETS: RoadmapPreset[] = [
 
 export const Route = createFileRoute("/_authenticated/knowledge")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Knowledge — The Architect" }] }),
+  head: () => pageHead("Knowledge", "Organize study sessions, reading, learning roadmaps, and your quotes in The Architect."),
   component: KnowledgePage,
 });
 

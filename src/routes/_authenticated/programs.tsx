@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/page-head";
 import { useState } from "react";
 import { useStore, todayKey, uid, removeItem } from "@/lib/store";
 import {
@@ -82,7 +83,7 @@ const PROGRAMS: ProgramDef[] = [
 
 export const Route = createFileRoute("/_authenticated/programs")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Programs — The Architect" }] }),
+  head: () => pageHead("Programs", "Follow daily challenge programs and track your consistency in The Architect."),
   component: ProgramsPage,
 });
 
