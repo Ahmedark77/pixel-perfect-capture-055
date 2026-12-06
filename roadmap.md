@@ -1,4 +1,5 @@
 # Shared accounts and cross-device data
+- [ ] Build the reference-inspired desktop sidebar, search, dashboard composition, and underlined module tabs without changing mobile or the color palette.
 - [x] Adapt desktop navigation and workspace sizing while preserving phone navigation; verified at 1280px, 644px, and 390px.
 - [ ] Enable Google-only sign-in and sign-out; no additional profile data.
 - [ ] Add owner-isolated cloud state with conflict-safe updates and deletion propagation.
