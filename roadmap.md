@@ -1,4 +1,5 @@
 # Shared accounts and cross-device data
+- [x] Adapt desktop navigation and workspace sizing while preserving phone navigation; verified at 1280px, 644px, and 390px.
 - [ ] Enable Google-only sign-in and sign-out; no additional profile data.
 - [ ] Add owner-isolated cloud state with conflict-safe updates and deletion propagation.
 - [ ] Connect existing trackers, projects, notes and resets to cloud synchronization.

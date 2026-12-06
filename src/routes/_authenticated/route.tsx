@@ -40,9 +40,11 @@ function Shell() {
   if (loading || !ready || !user) return <div className="flex min-h-svh items-center justify-center bg-background text-sm text-muted-foreground" role="status">Connecting your workspace…</div>;
 
   return (
-    <div className="min-h-screen bg-background pb-28 pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.75rem)]">
+    <div className="min-h-screen bg-background pb-28 pt-[calc(max(env(safe-area-inset-top),0.75rem)+2.75rem)] lg:pl-60 lg:pt-20 lg:pb-10">
       {/* Fixed top bar keeps the theme toggle out of every page header */}
-      <div className="fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-2 bg-background/80 px-3 pb-2 pt-[max(env(safe-area-inset-top),0.75rem)] backdrop-blur">
+      <div className="fixed inset-x-0 top-0 z-50 flex items-center justify-between gap-2 bg-background/80 px-3 pb-2 pt-[max(env(safe-area-inset-top),0.75rem)] backdrop-blur lg:left-60 lg:h-20 lg:border-b lg:border-border lg:px-8 lg:py-0">
+        <div className="hidden lg:block"><p className="text-sm font-semibold">Your workspace</p><p className="mt-0.5 text-xs text-muted-foreground">Plan with intention. Build with consistency.</p></div>
+        <div className="flex w-full items-center justify-between gap-3 lg:w-auto lg:justify-end">
         <AccountControls />
         <Button variant="outline" size="icon"
           onClick={toggle}
@@ -51,10 +53,11 @@ function Shell() {
         >
           {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </Button>
+        </div>
       </div>
-      <div className="mx-auto max-w-3xl">
+      <main id="workspace-content" className="mx-auto min-w-0 max-w-3xl lg:max-w-7xl lg:px-3 lg:py-4 xl:px-6">
         <Outlet />
-      </div>
+      </main>
       <BottomNav />
     </div>
   );

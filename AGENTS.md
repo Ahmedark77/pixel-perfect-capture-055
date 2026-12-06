@@ -13,3 +13,4 @@
 - Keep device cache unavailable until account verification and cloud hydration, and import pre-account data only on explicit request; this prevents account switches from exposing or mixing data.
 - Keep native mobile delivery separate from the TanStack web app; this environment cannot produce native Android/iOS builds.
 - Use the shared page-head helper for content metadata so every screen has its own title and share description.
+- Use CSS-responsive shared navigation and shell: desktop widths get a sidebar and wider workspace; smaller screens retain touch navigation. This keeps layouts device-appropriate without changing account or tracker logic.

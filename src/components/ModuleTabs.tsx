@@ -27,7 +27,7 @@ export function ModuleTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className="sticky top-[calc(max(env(safe-area-inset-top),0.75rem)+3rem)] z-30 -mx-5 border-y border-border/70 bg-background/85 px-5 py-2 shadow-[0_10px_30px_-24px_var(--color-navy)] backdrop-blur-xl"
+      className="sticky top-[calc(max(env(safe-area-inset-top),0.75rem)+3rem)] z-30 -mx-5 border-y border-border/70 bg-background/85 px-5 py-2 shadow-[0_10px_30px_-24px_var(--color-navy)] backdrop-blur-xl lg:top-20 lg:mx-0 lg:rounded-2xl lg:border lg:px-2 lg:shadow-none"
     >
       <div className="no-scrollbar flex snap-x gap-1 overflow-x-auto rounded-2xl border border-border bg-card/80 p-1">
         {tabs.map((tab) => {
@@ -40,7 +40,7 @@ export function ModuleTabs<T extends string>({
               aria-selected={selected}
               onClick={() => onChange(tab.id)}
               className={cn(
-                "flex min-h-9 shrink-0 snap-start items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all",
+                  "flex min-h-9 shrink-0 snap-start items-center justify-center gap-1 rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-all lg:min-h-10 lg:gap-2 lg:px-4 lg:text-sm",
                 selected
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
