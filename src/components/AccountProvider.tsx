@@ -11,6 +11,15 @@ type Account = { user: User | null; loading: boolean; ready: boolean; status: Sy
 const AccountContext = createContext<Account>({ user: null, loading: true, ready: false, status: "loading", engine: null, error: null });
 export const useAccount = () => useContext(AccountContext);
 
+/** Display the name Google already supplied; no separate profile is created. */
+export function getAccountName(user: User | null): string {
+  const metadata = user?.user_metadata as Record<string, unknown> | undefined;
+  const fullName = metadata?.full_name;
+  if (typeof fullName === "string" && fullName.trim()) return fullName.trim();
+  const emailName = user?.email?.split("@")[0];
+  return emailName || "My account";
+}
+
 export function AccountProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const queryClient = useQueryClient();
