@@ -9,6 +9,7 @@ import type { NutritionDay, GymDay } from "@/routes/_authenticated/physical";
 import type { StudyDay } from "@/routes/_authenticated/knowledge";
 import type { Habit, HabitLog, Priority, Todo } from "@/routes/_authenticated/progress";
 import { type Quote, DEFAULT_QUOTES } from "@/components/QuotesLibrary";
+import { getAccountName, useAccount } from "@/components/AccountProvider";
 import type { Account, Expense, Income } from "@/routes/_authenticated/finance";
 import type { Project } from "@/routes/_authenticated/projects";
 import {
@@ -19,6 +20,9 @@ import {
   TrendingDown,
   Dumbbell,
   FolderKanban,
+  Plus,
+  CalendarDays,
+  Quote as QuoteIcon,
 } from "lucide-react";
 
 import { ProgressRing } from "@/components/ProgressRing";
@@ -30,6 +34,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function Dashboard() {
+  const { user } = useAccount();
   const today = todayKey();
   const sched = scheduleTypeToday();
 
@@ -146,39 +151,89 @@ function Dashboard() {
     `${currency}${Math.abs(n).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
   const priosDone = priorities.filter((p) => p.done).length;
+  const weekPulse = useMemo(() => prayerWeekPulse(), [today, muslim]);
+  const firstName = getAccountName(user).split(/\s+/)[0] ?? "there";
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const weekAverage = Math.round((weekPulse.reduce((sum, day) => sum + day.value, 0) / 7) * 100);
 
   return (
-    <div className="px-4 pt-4 pb-4 space-y-4">
-      {/* Header */}
-      <header className="text-center">
-        <p className="font-arabic text-2xl text-primary">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-          In the name of Allah, the Most Gracious, the Most Merciful
-        </p>
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight">
-          THE ARCHITECT
-        </h1>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {dateStr} · {sched}
-        </p>
+    <div className="space-y-4 px-4 pb-4 pt-4 lg:space-y-5 lg:px-0 lg:pt-2">
+      {/* Mobile keeps the original centered identity; desktop gets the reference greeting header. */}
+      <header className="text-center lg:flex lg:items-end lg:justify-between lg:gap-8 lg:px-1 lg:text-left">
+        <div className="min-w-0">
+          <p className="font-arabic text-2xl text-primary lg:text-xl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground lg:normal-case lg:tracking-normal">
+            <span className="lg:hidden">In the name of Allah, the Most Gracious, the Most Merciful</span>
+            <span className="hidden lg:inline">In the name of Allah, the Most Gracious, the Most Merciful</span>
+          </p>
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight lg:hidden">THE ARCHITECT</h1>
+          <h1 className="mt-4 hidden font-display text-4xl font-semibold tracking-tight lg:block xl:text-[2.75rem]">
+            {greeting}, {firstName}
+          </h1>
+          <p className="mt-1 text-xs text-muted-foreground lg:mt-2 lg:text-sm">
+            {dateStr} · {sched}
+          </p>
+          <p className="mt-2 hidden text-sm text-muted-foreground lg:block">
+            {habitsDone}/{habitsTotal || 0} habits complete · {study.minutes || 0} focus minutes · {priosDone}/{priorities.length || 0} priorities finished
+          </p>
+        </div>
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <Button asChild variant="outline" className="rounded-xl">
+            <Link to="/schedule"><CalendarDays className="size-4" />Plan my day</Link>
+          </Button>
+          <Button asChild className="rounded-xl">
+            <Link to="/progress"><Plus className="size-4" />Set priorities</Link>
+          </Button>
+        </div>
       </header>
 
-      {/* Bento cockpit */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {/* Desktop uses a 12-column analytic cockpit; the phone bento remains compact. */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-12 lg:gap-5">
         {/* Overall progress — hero card */}
-        <BentoCard className="col-span-2 flex flex-col justify-between p-5 md:row-span-2">
+        <BentoCard className="col-span-2 flex flex-col justify-between p-5 md:row-span-2 lg:order-1 lg:col-span-5 lg:row-span-1 lg:min-h-[360px] lg:p-6">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-              Today&apos;s command center
-            </p>
-            <div className="mx-auto mt-4 w-full max-w-[200px]">
-              <ProgressRing
-                value={overall}
-                size={180}
-                strokeWidth={12}
-                label="Overall today"
-                sublabel={`${Object.keys(areaPcts).length} life areas`}
-              />
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground lg:text-xs">
+                  Today&apos;s command center
+                </p>
+                <p className="mt-1 hidden text-sm text-muted-foreground lg:block">Six life areas, one intentional day</p>
+              </div>
+              <span className="hidden rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary lg:inline-flex">
+                {Math.round(overall * 100)}% complete
+              </span>
+            </div>
+            <div className="lg:mt-5 lg:grid lg:grid-cols-[180px_minmax(0,1fr)] lg:items-center lg:gap-5">
+              <div className="mx-auto mt-4 w-full max-w-[200px] lg:mx-0 lg:mt-0 lg:max-w-[180px]">
+                <ProgressRing
+                  value={overall}
+                  size={180}
+                  strokeWidth={12}
+                  label="Overall today"
+                  sublabel={`${Object.keys(areaPcts).length} life areas`}
+                />
+              </div>
+              <div className="hidden lg:block">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-xs font-semibold">7-day prayer rhythm</p>
+                  <p className="text-xs text-muted-foreground">{weekAverage}% average</p>
+                </div>
+                <div className="mt-5 flex h-32 items-end gap-2" aria-label="Prayer consistency for the last seven days">
+                  {weekPulse.map((day) => (
+                    <div key={day.key} className="flex h-full min-w-0 flex-1 flex-col justify-end gap-2 text-center">
+                      <div className="flex h-full items-end justify-center rounded-lg bg-ring-track/60 px-1">
+                        <div
+                          className={cn("w-full max-w-7 rounded-md bg-primary transition-all", day.isToday && "bg-indigo-glow")}
+                          style={{ height: `${Math.max(5, day.value * 100)}%` }}
+                          title={`${day.label}: ${Math.round(day.value * 100)}%`}
+                        />
+                      </div>
+                      <span className={cn("text-[10px] text-muted-foreground", day.isToday && "font-bold text-primary")}>{day.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
@@ -219,7 +274,7 @@ function Dashboard() {
         />
 
         {/* Top 5 priorities */}
-        <BentoCard className="col-span-2 p-4">
+        <BentoCard className="col-span-2 p-4 lg:order-5 lg:col-span-4 lg:p-5">
           <div className="flex items-baseline justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
               Top 5 priorities today
@@ -264,22 +319,26 @@ function Dashboard() {
         {quote && (
           <Link
             to="/knowledge"
-            className="col-span-2 flex flex-col justify-center rounded-3xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-4 transition-colors hover:from-primary/15"
+            className="col-span-2 flex flex-col justify-center rounded-3xl border border-border bg-gradient-to-br from-primary/10 to-transparent p-4 transition-colors hover:from-primary/15 lg:order-2 lg:col-span-3 lg:min-h-[360px] lg:border-primary lg:from-primary lg:to-primary lg:p-6 lg:text-primary-foreground lg:hover:from-primary"
           >
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">
-              Quote of the day
-            </p>
-            <p className="mt-2 font-display text-lg leading-snug">&ldquo;{quote.text}&rdquo;</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <div className="flex items-center justify-between">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-primary lg:text-xs lg:text-primary-foreground/75">
+                Quote of the day
+              </p>
+              <QuoteIcon className="hidden size-8 text-primary-foreground/25 lg:block" />
+            </div>
+            <p className="mt-2 font-display text-lg leading-snug lg:mt-8 lg:text-2xl lg:leading-snug">&ldquo;{quote.text}&rdquo;</p>
+            <p className="mt-1 text-xs text-muted-foreground lg:mt-5 lg:text-sm lg:text-primary-foreground/70">
               — {quote.author}
               {quote.category ? ` · ${quote.category}` : ""}
             </p>
+            <span className="mt-6 hidden w-fit rounded-full border border-primary-foreground/25 px-4 py-2 text-xs font-semibold lg:inline-flex">Open knowledge →</span>
           </Link>
         )}
 
         {/* Area breakdown */}
-        <BentoCard className="col-span-2 p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+        <BentoCard className="col-span-2 p-4 lg:order-6 lg:col-span-7 lg:p-5">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground lg:text-xs">
             Area breakdown
           </p>
           <div className="mt-3 space-y-2">
@@ -315,7 +374,7 @@ function Dashboard() {
         {/* Finance recap */}
         <Link
           to="/finance"
-          className="col-span-2 flex flex-col justify-center rounded-3xl border border-border bg-card p-4 transition-colors hover:bg-accent/20"
+          className="col-span-2 flex flex-col justify-center rounded-3xl border border-border bg-card p-4 transition-colors hover:bg-accent/20 lg:order-3 lg:col-span-4 lg:min-h-[360px] lg:p-6"
         >
           <div className="flex items-center justify-between">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -323,7 +382,7 @@ function Dashboard() {
             </p>
             <span className="text-xs text-primary">Open →</span>
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center lg:hidden">
             <MiniFin label="Net worth" value={fmt(netWorth)} tone="primary" />
             <MiniFin
               label="Income (mo)"
@@ -338,7 +397,27 @@ function Dashboard() {
               icon={<TrendingDown className="h-3 w-3" />}
             />
           </div>
-          <div className="mt-2 flex items-baseline justify-between text-xs">
+          <div className="mt-8 hidden lg:block">
+            <p className="text-xs text-muted-foreground">Total net worth</p>
+            <p className="mt-2 font-display text-4xl font-semibold tabular-nums text-primary">{fmt(netWorth)}</p>
+            <div className="mt-7 grid grid-cols-2 gap-5">
+              <div>
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><TrendingUp className="size-3.5 text-success" />Income this month</p>
+                <p className="mt-1 font-display text-xl font-semibold tabular-nums text-success">{fmt(monthInc)}</p>
+              </div>
+              <div>
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><TrendingDown className="size-3.5 text-destructive" />Expenses this month</p>
+                <p className="mt-1 font-display text-xl font-semibold tabular-nums text-destructive">{fmt(monthExp)}</p>
+              </div>
+            </div>
+            <div className="mt-6 h-2 overflow-hidden rounded-full bg-ring-track">
+              <div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, monthInc > 0 ? (monthExp / monthInc) * 100 : monthExp > 0 ? 100 : 0)}%` }} />
+            </div>
+            <p className="mt-2 text-[11px] text-muted-foreground">
+              {monthInc > 0 ? `${Math.round((monthExp / monthInc) * 100)}% of monthly income spent` : "Add income and expenses to see cash flow"}
+            </p>
+          </div>
+          <div className="mt-2 flex items-baseline justify-between text-xs lg:mt-6 lg:border-t lg:border-border lg:pt-4 lg:text-sm">
             <span className="text-muted-foreground">Net this month</span>
             <span
               className={`font-semibold ${monthNet >= 0 ? "text-success" : "text-destructive"}`}
@@ -365,14 +444,14 @@ function Dashboard() {
           if (habitsTotal && habitsDone < habitsTotal) pending.push(`${habitsTotal - habitsDone} habit(s) left`);
           if (!pending.length) {
             return (
-              <BentoCard className="col-span-2 border-primary/30 bg-primary/5 p-4">
+              <BentoCard className="col-span-2 border-primary/30 bg-primary/5 p-4 lg:order-7 lg:col-span-5">
                 <p className="text-sm font-semibold text-primary">✓ Everything done for today — MashaAllah.</p>
               </BentoCard>
             );
           }
           return (
-            <BentoCard className="col-span-2 p-4">
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <BentoCard className="col-span-2 p-4 lg:order-7 lg:col-span-5 lg:p-5">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground lg:text-xs">
                 Not done yet
               </p>
               <ul className="mt-2 space-y-1 text-sm">
@@ -388,8 +467,8 @@ function Dashboard() {
         })()}
 
         {/* Progress over time */}
-        <BentoCard className="col-span-2 p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+        <BentoCard className="col-span-2 p-4 lg:order-8 lg:col-span-12 lg:p-5">
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground lg:text-xs">
             Progress over time
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -401,7 +480,7 @@ function Dashboard() {
         </BentoCard>
 
         {/* Jump to */}
-        <BentoCard className="col-span-2 md:col-span-4 p-4">
+        <BentoCard className="col-span-2 p-4 md:col-span-4 lg:order-9 lg:col-span-12 lg:p-5">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
             Jump to
           </p>
@@ -453,7 +532,10 @@ function RingLink({
   icon: React.ReactNode;
 }) {
   return (
-    <Link to={to} className="focus:outline-none">
+    <Link
+      to={to}
+      className="col-span-1 focus:outline-none lg:order-4 lg:col-span-2 lg:flex lg:min-h-[170px] lg:items-center lg:rounded-3xl lg:border lg:border-border lg:bg-card lg:p-4 lg:shadow-[0_18px_50px_-38px_var(--color-navy)] lg:transition-colors lg:hover:border-primary/30"
+    >
       <ProgressRing value={value} label={label} sublabel={sub} icon={icon} />
     </Link>
   );
@@ -606,6 +688,35 @@ function historicalRollup() {
   };
 }
 
+function prayerWeekPulse() {
+  const days: { key: string; label: string; value: number; isToday: boolean }[] = [];
+  if (typeof window === "undefined") return days;
+  for (let offset = 6; offset >= 0; offset--) {
+    const date = new Date();
+    date.setDate(date.getDate() - offset);
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    let value = 0;
+    const raw = window.localStorage.getItem(`muslim:${key}`);
+    if (raw) {
+      try {
+        const record = JSON.parse(raw) as MuslimDay;
+        value = ["fajr", "dhuhr", "asr", "maghrib", "isha"].filter(
+          (prayer) => (record as Record<string, unknown>)[prayer],
+        ).length / 5;
+      } catch {
+        value = 0;
+      }
+    }
+    days.push({
+      key,
+      label: date.toLocaleDateString(undefined, { weekday: "narrow" }),
+      value,
+      isToday: offset === 0,
+    });
+  }
+  return days;
+}
+
 function Rollup({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="rounded-xl border border-border bg-background p-3">
@@ -626,7 +737,7 @@ function BentoCard({
   return (
     <div
       className={cn(
-        "rounded-3xl border border-border bg-card transition-colors hover:border-primary/20",
+        "rounded-3xl border border-border bg-card transition-colors hover:border-primary/20 lg:shadow-[0_18px_50px_-38px_var(--color-navy)]",
         className,
       )}
     >
@@ -645,7 +756,7 @@ function DataControls() {
   const today = todayKey();
 
   return (
-    <section className="rounded-3xl border border-border bg-card p-4">
+    <section className="rounded-3xl border border-border bg-card p-4 lg:rounded-[1.75rem] lg:p-6">
       <h2 className="font-display text-lg font-semibold">Fresh start</h2>
       <p className="mt-1 text-xs text-muted-foreground">
         Resets apply across your devices. Your Google account and theme are kept.

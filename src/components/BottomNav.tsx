@@ -162,7 +162,7 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
         <Link
           to="/account"
           className={cn(
-            "block rounded-2xl bg-navy-3 p-4 text-primary-foreground transition-opacity hover:opacity-95",
+            "block rounded-2xl bg-primary p-4 text-primary-foreground transition-opacity hover:opacity-95",
             collapsed && "grid place-items-center p-3",
           )}
           title={collapsed ? syncLabel : undefined}
@@ -173,7 +173,7 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
             ) : status === "syncing" || status === "loading" ? (
               <LoaderCircle className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
             ) : (
-              <Cloud className="size-4 shrink-0 text-indigo-glow" />
+              <Cloud className="size-4 shrink-0" />
             )}
             {!collapsed && <span className="text-xs font-semibold">Cloud workspace</span>}
           </span>
@@ -181,7 +181,7 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
             <>
               <span className="mt-2 block text-[11px] text-primary-foreground/70">{syncLabel}</span>
               <span className="mt-3 block h-1 overflow-hidden rounded-full bg-primary-foreground/15">
-                <span className={cn("block h-full rounded-full bg-indigo-glow transition-all", status === "synced" ? "w-full" : "w-2/3")} />
+                <span className={cn("block h-full rounded-full bg-primary-foreground transition-all", status === "synced" ? "w-full" : "w-2/3")} />
               </span>
             </>
           )}
