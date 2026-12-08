@@ -189,7 +189,7 @@ function ProjectsPage() {
     filter === "All" ? projects : projects.filter((p) => p.status === filter);
 
   return (
-    <div className="px-5 py-6 space-y-5">
+    <div className="projects-workspace px-5 py-6 space-y-5">
       <header>
         <h1 className="font-display text-3xl font-bold">Projects</h1>
         <p className="text-sm text-muted-foreground">
@@ -283,7 +283,7 @@ function ProjectsPage() {
           No projects here yet. Add your first above.
         </p>
       ) : (
-        <div className="space-y-3">
+        <div className="project-grid space-y-3">
           {visible.map((p, i) => (
             <ProjectCard
               key={p.id}

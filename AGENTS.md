@@ -13,4 +13,5 @@
 - Keep device cache unavailable until account verification and cloud hydration, and import pre-account data only on explicit request; this prevents account switches from exposing or mixing data.
 - Keep native mobile delivery separate from the TanStack web app; this environment cannot produce native Android/iOS builds.
 - Use the shared page-head helper for content metadata so every screen has its own title and share description.
-- Use CSS-responsive shared navigation and shell: desktop widths get a sidebar and wider workspace; smaller screens retain touch navigation. This keeps layouts device-appropriate without changing account or tracker logic.
+- Use the CSS-responsive glass workspace at 768px and above, with an inset sidebar, shared desktop card surfaces, and a separate DesktopOverview composition; below that keep touch navigation. This prevents desktop redesigns from altering tracker or phone behavior.
+- Animate the shared desktop active pill with GSAP and honor reduced-motion preferences; this keeps navigation feedback consistent without animating mobile controls.

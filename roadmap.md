@@ -1,3 +1,8 @@
+# Desktop interface redesign
+- [x] Replace the desktop shell and all shared surfaces with the supplied glass-workspace reference design; preserve every feature and phone presentation.
+- [x] Recompose the desktop overview with KPIs, a large real-data chart, and secondary panels.
+- [x] Verify desktop navigation, glass/solid toggle, search, account status, and phone layout; share the new webpage link.
+
 # Shared accounts and cross-device data
 - [x] Build the reference-inspired desktop sidebar, search, dashboard composition, and underlined module tabs without changing mobile or the color palette; verified at 1440px and 390px in dark and light themes.
 - [x] Adapt desktop navigation and workspace sizing while preserving phone navigation; verified at 1280px, 644px, and 390px.

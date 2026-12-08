@@ -21,7 +21,7 @@ export function StatTile({
           ? "text-primary"
           : "text-foreground";
   return (
-    <div className="min-w-0 rounded-xl border border-border bg-background p-2.5 text-center">
+    <div className="stat-tile min-w-0 rounded-xl border border-border bg-background p-2.5 text-center md:p-4 md:text-left">
       <div className="truncate text-[10px] uppercase tracking-wider text-muted-foreground">
         {label}
       </div>

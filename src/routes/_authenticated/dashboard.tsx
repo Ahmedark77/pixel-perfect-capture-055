@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 
 import { ProgressRing } from "@/components/ProgressRing";
+import { DesktopOverview } from "@/components/DesktopOverview";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   ssr: false,
@@ -158,7 +159,9 @@ function Dashboard() {
   const weekAverage = Math.round((weekPulse.reduce((sum, day) => sum + day.value, 0) / 7) * 100);
 
   return (
-    <div className="space-y-4 px-4 pb-4 pt-4 lg:space-y-5 lg:px-0 lg:pt-2">
+    <>
+    <DesktopOverview greeting={greeting} name={firstName} date={dateStr} schedule={sched} overall={overall} prayers={prayersDone} habits={habitsDone} habitTotal={habitsTotal} focus={study.minutes || 0} focusGoal={goals.study} netWorth={fmt(netWorth)} income={fmt(monthInc)} expenses={fmt(monthExp)} weekAverage={weekAverage} week={weekPulse} areas={Object.entries(areaPcts).map(([label, value]) => ({ label, value }))} priorities={priorities} quote={quote} projects={projectSteps} history={[{ label: "Yesterday", value: rollup.yesterday }, { label: "This week", value: rollup.week }, { label: "This month", value: rollup.month }, { label: "This year", value: rollup.year }]} />
+    <div className="space-y-4 px-4 pb-4 pt-4 md:hidden">
       {/* Mobile keeps the original centered identity; desktop gets the reference greeting header. */}
       <header className="text-center lg:flex lg:items-end lg:justify-between lg:gap-8 lg:px-1 lg:text-left">
         <div className="min-w-0">
@@ -515,6 +518,7 @@ function Dashboard() {
         The Architect · Your private workspace
       </p>
     </div>
+    </>
   );
 }
 

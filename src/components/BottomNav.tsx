@@ -1,4 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import {
   Home,
   Moon,
@@ -21,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { useAccount } from "@/components/AccountProvider";
 
 export const workspaceTabs = [
-  { to: "/dashboard", label: "Home", icon: Home, group: "Overview" },
+  { to: "/dashboard", label: "Overview", icon: Home, group: "Overview" },
   { to: "/muslim", label: "Muslim", icon: Moon, group: "Life systems" },
   { to: "/progress", label: "Progress", icon: TrendingUp, group: "Life systems" },
   { to: "/physical", label: "Physical", icon: Activity, group: "Life systems" },
@@ -40,6 +42,8 @@ type BottomNavProps = {
 };
 
 export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
+  const menuRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLDivElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { status } = useAccount();
   const isActive = (tab: WorkspaceTab) =>
@@ -54,12 +58,36 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
     conflict: "Sync needs review",
   }[status];
 
+  useEffect(() => {
+    const menu = menuRef.current;
+    const pill = pillRef.current;
+    if (!menu || !pill) return;
+    const move = () => {
+      const active = menu.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active) { gsap.set(pill, { opacity: 0 }); return; }
+      const box = active.getBoundingClientRect();
+      const parent = menu.getBoundingClientRect();
+      gsap.to(pill, {
+        y: box.top - parent.top + menu.scrollTop,
+        height: box.height,
+        opacity: 1,
+        duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.42,
+        ease: "power3.out",
+        overwrite: true,
+      });
+    };
+    move();
+    const observer = new ResizeObserver(move);
+    observer.observe(menu);
+    return () => { observer.disconnect(); gsap.killTweensOf(pill); };
+  }, [pathname, collapsed]);
+
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:flex lg:w-[var(--sidebar-width)] lg:flex-col lg:border-r lg:border-t-0 lg:bg-card lg:pb-0 lg:transition-[width] lg:duration-200"
+      className="workspace-sidebar fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:inset-y-0 md:left-0 md:flex md:w-[var(--sidebar-width)] md:flex-col md:border-r md:border-t-0 md:pb-0 md:transition-[width] md:duration-200"
     >
-      <div className="hidden h-20 shrink-0 items-center gap-3 border-b border-border px-5 lg:flex">
+      <div className="hidden h-20 shrink-0 items-center gap-3 border-b border-border px-5 md:flex">
         <Link to="/dashboard" className="flex min-w-0 flex-1 items-center gap-3" aria-label="The Architect dashboard">
           <img src="/app-icon-192.png" alt="" className="size-10 shrink-0 rounded-xl" />
           {!collapsed && (
@@ -83,7 +111,7 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
       <Link
         to="/account"
         className={cn(
-          "mx-4 mt-5 hidden items-center gap-3 rounded-2xl border border-border bg-background p-3 transition-colors hover:border-primary/30 lg:flex",
+          "mx-4 mt-5 hidden items-center gap-3 rounded-2xl border border-border bg-background p-3 transition-colors hover:border-primary/30 md:flex",
           collapsed && "mx-3 justify-center px-2",
         )}
       >
@@ -98,7 +126,7 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
         )}
       </Link>
 
-      <ul className="mx-auto flex max-w-3xl items-stretch overflow-x-auto no-scrollbar lg:hidden">
+      <ul className="mx-auto flex max-w-3xl items-stretch overflow-x-auto no-scrollbar md:hidden">
         {workspaceTabs.map((tab) => {
           const active = isActive(tab);
           const Icon = tab.icon;
@@ -113,14 +141,15 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
                 aria-current={active ? "page" : undefined}
               >
                 <Icon className={cn("h-5 w-5", active && "stroke-[2.4]")} />
-                <span className="whitespace-nowrap">{tab.label}</span>
+                <span className="whitespace-nowrap">{tab.to === "/dashboard" ? "Home" : tab.label}</span>
               </Link>
             </li>
           );
         })}
       </ul>
 
-      <div className="hidden min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-6 lg:block">
+      <div ref={menuRef} className="desktop-menu relative hidden min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-6 md:block">
+        <div ref={pillRef} className="sidebar-active-pill pointer-events-none absolute inset-x-3 top-0 rounded-full bg-primary opacity-0" aria-hidden="true" />
         {(["Overview", "Life systems", "Planning"] as const).map((group) => (
           <div key={group} className="mb-5">
             {!collapsed && (
@@ -140,10 +169,10 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
                       aria-label={collapsed ? tab.label : undefined}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-11 items-center gap-3 rounded-xl px-3 text-sm transition-all focus-visible:outline-2 focus-visible:outline-ring",
+                        "relative z-10 flex h-11 items-center gap-3 rounded-full px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring",
                         collapsed && "justify-center px-0",
                         active
-                          ? "bg-primary font-semibold text-primary-foreground shadow-sm"
+                          ? "font-semibold text-primary-foreground"
                           : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
                       )}
                     >
@@ -158,7 +187,7 @@ export function BottomNav({ collapsed = false, onToggle }: BottomNavProps) {
         ))}
       </div>
 
-      <div className="hidden shrink-0 border-t border-border p-3 lg:block">
+      <div className="hidden shrink-0 border-t border-border p-3 md:block">
         <Link
           to="/account"
           className={cn(
