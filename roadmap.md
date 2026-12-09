@@ -1,3 +1,12 @@
+# Premium workspace enhancement
+- [ ] Audit all authenticated screens and shared widgets against the uploaded brief.
+- [ ] Upgrade shared overview cards, typography, motion, and contextual details without altering phone layouts.
+- [ ] Redesign finance overview with real-record comparisons, cash-flow charts, category insights, and activity.
+- [ ] Upgrade project portfolio with health, milestones, and searchable views.
+- [ ] Add task board, priorities, deadline views, and keyboard alternatives using existing synchronized records.
+- [ ] Verify desktop/tablet/phone screens, interactions, and tests.
+- [x] Keep the entire redesign private and personal; exclude sharing, teammates, and invitations.
+
 # Desktop interface redesign
 - [x] Replace the desktop shell and all shared surfaces with the supplied glass-workspace reference design; preserve every feature and phone presentation.
 - [x] Recompose the desktop overview with KPIs, a large real-data chart, and secondary panels.

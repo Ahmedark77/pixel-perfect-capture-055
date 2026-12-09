@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
+import { FinanceAnalytics } from "@/components/FinanceAnalytics";
 import { useMemo, useState } from "react";
 import { useStore, uid } from "@/lib/store";
 import {
@@ -147,6 +148,7 @@ function FinancePage() {
           </p>
         </div>
         <select
+          aria-label="Display currency"
           value={currency}
           onChange={(e) => setCurrency(e.target.value)}
           className="rounded-md border border-input bg-background px-2 py-1 text-sm"
@@ -166,6 +168,8 @@ function FinancePage() {
 
       {tab === "Overview" && (
         <>
+          <FinanceAnalytics accounts={accounts} expenses={expenses} incomes={incomes} budget={budget} bills={bills} netWorth={netWorth} savingsRate={savingsRate} fmt={fmt} onAction={setTab} />
+          <div className="space-y-5 md:hidden">
           <section className="grid grid-cols-2 gap-1.5">
             <BigStat icon={<Wallet className="h-4 w-4" />} label="Net worth" value={fmt(netWorth)} tone="primary" />
             <BigStat icon={<PiggyBank className="h-4 w-4" />} label="Savings rate" value={`${Math.round(savingsRate * 100)}%`} tone={savingsRate >= 0.2 ? "success" : "warn"} />
@@ -193,6 +197,8 @@ function FinancePage() {
             </div>
           </SectionCard>
 
+          </div>
+          <div className="finance-secondary space-y-5">
           <HealthScore
             income={totalInc}
             expenses={totalExp}
@@ -236,6 +242,7 @@ function FinancePage() {
             <TreasuryProjection base={netWorth} monthlyNet={totalInc - totalExp} fmt={fmt} />
           </SectionCard>
 
+          <div id="finance-accounts" className="scroll-mt-28">
           <SectionCard title="Accounts">
             <ul className="space-y-2">
               {accounts.map((a) => (
@@ -265,6 +272,8 @@ function FinancePage() {
               <Plus className="h-3 w-3" /> Add account
             </button>
           </SectionCard>
+          </div>
+          </div>
         </>
       )}
 

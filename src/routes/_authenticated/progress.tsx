@@ -1,3 +1,6 @@
+import { TaskWorkspace } from "@/components/TaskWorkspace";
+import { MetricCard } from "@/components/MetricCard";
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useStore, todayKey, uid } from "@/lib/store";
@@ -6,7 +9,7 @@ import {
   ResetButton,
   SectionCard,
 } from "@/routes/_authenticated/muslim";
-import { Plus, Pencil, Trash2, Check, X, Search, Sparkle, LayoutGrid, Layers, Repeat, NotebookPen } from "lucide-react";
+import { Plus, Pencil, Trash2, Check, X, Search, Sparkle, LayoutGrid, Layers, Repeat, NotebookPen, Target, CheckCheck, TrendingUp } from "lucide-react";
 import { ModuleTabs, type ModuleTab } from "@/components/ModuleTabs";
 import { HabitTracker } from "@/components/HabitTracker";
 import { SystemsSection } from "@/components/SystemsSection";
@@ -28,7 +31,7 @@ export type Habit = {
 };
 export type HabitLog = Record<string, boolean>;
 
-export type Todo = { id: string; text: string; done?: boolean };
+export type Todo = import("@/lib/workspace-insights").WorkspaceTask;
 export type Priority = { id: string; text: string; done?: boolean };
 export type JournalEntry = { date: string; text: string };
 
@@ -124,23 +127,12 @@ const SKILL_LIBRARY: { name: string; category: SkillCategory }[] = [
 
 export const Route = createFileRoute("/_authenticated/progress")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Progress — The Architect" },
-      {
-        name: "description",
-        content:
-          "Daily overview of priorities, tasks, habits, skills and journaling in The Architect.",
-      },
-      { property: "og:title", content: "Progress — The Architect" },
-      {
-        property: "og:description",
-        content: "Priorities, to-dos, habits, skills & abilities and journaling in one place.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
+  validateSearch: (search: Record<string, unknown>): { taskView?: string; taskQuery?: string; taskPriority?: string } => ({
+    taskView: typeof search["taskView"] === "string" ? search["taskView"] : undefined,
+    taskQuery: typeof search["taskQuery"] === "string" ? search["taskQuery"] : undefined,
+    taskPriority: typeof search["taskPriority"] === "string" ? search["taskPriority"] : undefined,
   }),
+  head: () => pageHead("Progress", "Your private daily workspace for tasks, priorities, habits, skills and compound execution."),
   component: ProgressPage,
 });
 
@@ -149,7 +141,7 @@ const TABS: readonly ModuleTab<"Overview" | "Systems" | "Habits" | "Skills" | "J
   { id: "Systems", label: "Systems", icon: Layers },
   { id: "Habits", label: "Habits", icon: Repeat },
   { id: "Skills", label: "Skills", icon: Sparkle },
-  { id: "Journal", label: "Journal", icon: NotebookPen },
+  { id: "Journal", label: "Journal", icon: NotebookPen, Target, CheckCheck, TrendingUp },
 ];
 type Tab = (typeof TABS)[number]["id"];
 
@@ -207,8 +199,14 @@ function OverviewSection() {
 
   return (
     <>
+      <div className="hidden grid-cols-2 gap-4 md:grid xl:grid-cols-4">
+        <MetricCard label="Day score" value={`${dayScore}%`} featured icon={<TrendingUp className="size-5" />} context="Today's priorities, tasks, habits and journal" detail="Average completion of the lists you've configured today, plus whether you've written a journal entry. Unconfigured lists are excluded; the journal contributes zero until an entry exists." progress={dayScore} />
+        <MetricCard label="Priorities completed" value={`${priosDone}/${prios.length}`} icon={<Target className="size-5" />} context="Your five most important wins" detail="Number of checked priorities in today's Top 5 list. No assumed priorities or sample tasks are counted." action={() => document.getElementById("daily-priorities")?.scrollIntoView({ behavior: "smooth", block: "start" })} actionLabel="Set your priorities" />
+        <MetricCard label="Tasks completed" value={`${todosDone}/${todos.length}`} icon={<CheckCheck className="size-5" />} context="Organize your work across three stages" detail="Completed tasks in today's list. Board and list views use the same saved tasks and completion flags." action={() => document.getElementById("daily-tasks")?.scrollIntoView({ behavior: "smooth", block: "start" })} actionLabel="Open task workspace" />
+        <MetricCard label="Habits today" value={`${habitsDone}/${habits.length}`} icon={<Repeat className="size-5" />} context="Small actions. Consistent progress." detail="Habits checked in today's habit log, divided by the number of habits you've configured." progress={habits.length ? habitsDone / habits.length * 100 : 0} />
+      </div>
       {/* Day score */}
-      <section className="rounded-2xl border border-border bg-card p-4">
+      <section className="rounded-2xl border border-border bg-card p-4 md:hidden">
         <div className="flex items-baseline justify-between gap-2">
           <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
             Day score
@@ -231,8 +229,9 @@ function OverviewSection() {
 
       <SystemsPulse />
 
-      <Top5Section />
-      <TodoSection />
+      <div id="daily-priorities" className="scroll-mt-28"><Top5Section /></div>
+      <div id="daily-tasks" className="hidden scroll-mt-28 md:block"><TaskWorkspace /></div>
+      <div className="md:hidden"><TodoSection /></div>
 
 
       {habits.length > 0 && (

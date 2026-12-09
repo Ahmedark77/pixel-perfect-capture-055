@@ -1,0 +1,45 @@
+import { useState } from "react";
+import { getRouteApi } from "@tanstack/react-router";
+import { CalendarDays, CheckCheck, Circle, Flag, GripVertical, Plus, Trash2 } from "lucide-react";
+import { todayKey, uid, useStore } from "@/lib/store";
+import { isTaskOverdue, moveTask, taskStatus, type WorkspaceTask } from "@/lib/workspace-insights";
+import { SectionCard } from "@/components/SectionCard";
+const route = getRouteApi("/_authenticated/progress");
+const columns = ["Backlog", "Doing", "Done"] as const;
+const views = ["Board", "List", "Calendar", "Timeline"] as const;
+
+export function TaskWorkspace() {
+  const today = todayKey();
+  const [tasks, setTasks] = useStore<WorkspaceTask[]>(`todo:${today}`, []);
+  const [text, setText] = useState("");
+  const [priority, setPriority] = useState<"P1" | "P2" | "P3">("P2");
+  const [dueDate, setDueDate] = useState("");
+  const [dragged, setDragged] = useState<string | null>(null);
+  const search = route.useSearch();
+  const navigate = route.useNavigate();
+  const view = views.find((item) => item === search.taskView) ?? "Board";
+  const query = search.taskQuery ?? "";
+  const filter = search.taskPriority ?? "All";
+  const visible = tasks.filter((task) => task.text.toLowerCase().includes(query.toLowerCase()) && (filter === "All" || (task.priority ?? "P2") === filter));
+  const update = (id: string, patch: Partial<WorkspaceTask>) => setTasks((list) => list.map((task) => task.id === id ? { ...task, ...patch } : task));
+  const move = (id: string, status: typeof columns[number]) => setTasks((list) => list.map((task) => task.id === id ? moveTask(task, status) : task));
+  const add = () => {
+    if (!text.trim()) return;
+    setTasks((list) => [...list, { id: uid(), text: text.trim(), priority, ...(dueDate ? { dueDate } : {}) }]);
+    setText(""); setDueDate("");
+  };
+  const renderTask = (task: WorkspaceTask) => <article key={task.id} data-testid={`task-${task.id}`} draggable={view === "Board"} onDragStart={(event) => { event.dataTransfer.setData("text/plain", task.id); setDragged(task.id); }} onDragEnd={() => setDragged(null)} className="task-card rounded-xl border border-border bg-card p-4">
+    <div className="flex items-start gap-2"><button aria-label={`${task.done ? "Reopen" : "Complete"} ${task.text}`} onClick={() => move(task.id, task.done ? "Backlog" : "Done")} className="mt-0.5 shrink-0 text-primary">{task.done ? <CheckCheck className="size-4" /> : <Circle className="size-4" />}</button><p className={`min-w-0 flex-1 break-words text-sm font-medium ${task.done ? "text-muted-foreground line-through" : ""}`}>{task.text}</p>{view === "Board" && <GripVertical className="size-4 shrink-0 text-muted-foreground" />}</div>
+    <div className="mt-4 flex flex-wrap items-center gap-2"><span className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[10px] font-semibold ${task.priority === "P1" ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}><Flag className="size-3" />{task.priority ?? "P2"}</span>{task.dueDate && <span className={`inline-flex items-center gap-1 text-[10px] ${isTaskOverdue(task, today) ? "text-destructive" : "text-muted-foreground"}`}><CalendarDays className="size-3" />{task.dueDate}{isTaskOverdue(task, today) ? " · overdue" : ""}</span>}</div>
+    <div className="mt-4 flex items-center gap-2 border-t border-border pt-3"><select aria-label={`Status for ${task.text}`} value={taskStatus(task)} onChange={(event) => move(task.id, event.target.value as typeof columns[number])} className="min-w-0 flex-1 border-0 bg-transparent text-xs text-muted-foreground">{columns.map((column) => <option key={column}>{column}</option>)}</select><button aria-label={`Delete task ${task.text}`} onClick={() => setTasks((list) => list.filter((item) => item.id !== task.id))} className="rounded-md p-1 text-muted-foreground hover:text-destructive"><Trash2 className="size-3.5" /></button></div>
+    {view !== "Board" && <div className="mt-3 flex gap-2"><select aria-label={`Priority for ${task.text}`} value={task.priority ?? "P2"} onChange={(event) => update(task.id, { priority: event.target.value as WorkspaceTask["priority"] })} className="min-w-0 rounded-md border border-input bg-background p-1 text-xs">{["P1", "P2", "P3"].map((item) => <option key={item}>{item}</option>)}</select><input aria-label={`Due date for ${task.text}`} type="date" value={task.dueDate ?? ""} onChange={(event) => update(task.id, { dueDate: event.target.value })} className="min-w-0 flex-1 rounded-md border border-input bg-background p-1 text-xs" /></div>}
+  </article>;
+  const groups = Array.from(new Set(visible.map((task) => task.dueDate || "Unscheduled"))).sort();
+  return <SectionCard title={`Task workspace · ${tasks.filter((task) => task.done).length}/${tasks.length}`}>
+    <p className="mb-4 text-xs text-muted-foreground">Today's task list · {today}. Drag cards to move them, or use each card's status menu.</p>
+    <div className="mb-5 grid gap-2 lg:grid-cols-[minmax(0,1fr)_5rem_9rem_auto]"><input aria-label="New task" placeholder="What needs to happen today?" value={text} onChange={(event) => setText(event.target.value)} onKeyDown={(event) => event.key === "Enter" && add()} className="min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm" /><select aria-label="New task priority" value={priority} onChange={(event) => setPriority(event.target.value as typeof priority)} className="rounded-lg border border-input bg-background px-2 py-2 text-sm">{["P1", "P2", "P3"].map((item) => <option key={item}>{item}</option>)}</select><input aria-label="New task due date" type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} className="min-w-0 rounded-lg border border-input bg-background px-2 py-2 text-sm" /><button onClick={add} className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground"><Plus className="size-4" />Add task</button></div>
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div className="flex rounded-lg border border-border p-1" aria-label="Task views">{views.map((item) => <button key={item} aria-pressed={item === view} onClick={() => void navigate({ search: (prev) => ({ ...prev, taskView: item }) })} className={`rounded-md px-3 py-2 text-xs ${item === view ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>{item}</button>)}</div><div className="flex min-w-0 gap-2"><input aria-label="Search tasks" placeholder="Search tasks…" value={query} onChange={(event) => void navigate({ replace: true, search: (prev) => ({ ...prev, taskQuery: event.target.value || undefined }) })} className="min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-xs" /><select aria-label="Filter task priority" value={filter} onChange={(event) => void navigate({ search: (prev) => ({ ...prev, taskPriority: event.target.value }) })} className="rounded-lg border border-input bg-background px-2 text-xs">{["All", "P1", "P2", "P3"].map((item) => <option key={item}>{item}</option>)}</select></div></div>
+    {view === "Board" ? <div className="task-board grid gap-4 xl:grid-cols-3">{columns.map((column) => <section key={column} aria-label={`${column} tasks`} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); const id = event.dataTransfer.getData("text/plain") || dragged; if (id) move(id, column); setDragged(null); }} className={`min-w-0 rounded-xl border border-border bg-muted/25 p-3 ${dragged ? "border-primary/50" : ""}`}><header className="mb-4 flex items-center justify-between"><h3 className="text-xs font-semibold">{column}</h3><span className="rounded-md bg-muted px-2 py-1 text-[10px] tabular-nums">{visible.filter((task) => taskStatus(task) === column).length}</span></header><div className="space-y-3">{visible.filter((task) => taskStatus(task) === column).map(renderTask)}{!visible.some((task) => taskStatus(task) === column) && <p className="rounded-lg border border-dashed border-border px-3 py-8 text-center text-xs text-muted-foreground">{column === "Backlog" ? "Add a task to start your day." : `Move tasks here when ${column === "Doing" ? "you start working" : "they're finished"}.`}</p>}</div></section>)}</div> : view === "List" ? <div className="grid gap-3 lg:grid-cols-2">{visible.map(renderTask)}</div> : <div className="space-y-5">{groups.map((date) => <section key={date}><h3 className="mb-3 flex items-center gap-2 text-xs font-semibold"><CalendarDays className="size-4 text-primary" />{date}{date === today ? " · Today" : ""}</h3><div className="grid gap-3 lg:grid-cols-2">{visible.filter((task) => (task.dueDate || "Unscheduled") === date).map(renderTask)}</div></section>)}<p className="text-xs text-muted-foreground">{view === "Calendar" ? "Due-date agenda for today's task list." : "Deadline-ordered roadmap for today's task list."} Undated tasks remain unscheduled.</p></div>}
+    {!visible.length && tasks.length > 0 && <p className="py-4 text-center text-xs text-muted-foreground">No tasks match these filters.</p>}
+  </SectionCard>;
+}
