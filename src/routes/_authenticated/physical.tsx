@@ -1,3 +1,5 @@
+import { MetricCard } from "@/components/MetricCard";
+import { ModuleTabs } from "@/components/ModuleTabs";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
@@ -10,7 +12,7 @@ import {
 import { StreakStats, StatTile, GoalBar, Sparkline } from "@/components/Stats";
 import { historyStats, historySeries, historySum } from "@/lib/stats";
 import { NumberInput } from "@/components/NumberInput";
-import { Plus, Trash2, Dumbbell, Mountain } from "lucide-react";
+import { Plus, Trash2, Dumbbell, Mountain, Droplets, Utensils } from "lucide-react";
 
 
 export type GymExercise = {
@@ -115,6 +117,8 @@ export const Route = createFileRoute("/_authenticated/physical")({
 function PhysicalPage() {
   const today = todayKey();
   const [tab, setTab] = useState<"Gym" | "Nutrition">("Gym");
+  const [gym] = useStore<GymDay>(`gym:${today}`, {});
+  const [nutrition] = useStore<NutritionDay>(`nutrition:${today}`, {});
 
   return (
     <div className="px-5 py-6 space-y-5">
@@ -135,7 +139,8 @@ function PhysicalPage() {
         />
       </header>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="hidden md:block"><ModuleTabs tabs={[{ id: "Gym", label: "Gym", icon: Dumbbell }, { id: "Nutrition", label: "Nutrition", icon: Utensils }]} active={tab} onChange={setTab} ariaLabel="Physical sections" /></div>
+      <div className="grid grid-cols-2 gap-2 md:hidden">
         <PillToggle
           active={tab === "Gym"}
           onClick={() => setTab("Gym")}
@@ -148,6 +153,11 @@ function PhysicalPage() {
         />
       </div>
 
+      <div className="hidden grid-cols-3 gap-4 md:grid">
+        <MetricCard label="Workouts today" value={`${Number(!!gym.workout1) + Number(!!gym.workout2)}/2`} featured icon={<Dumbbell className="size-5" />} context="Gym and outdoor movement" detail="Your two workout completion flags for today. Duration labels are your planned workout format, not measured elapsed time." action={() => setTab("Gym")} actionLabel="Open training" />
+        <MetricCard label="Hydration" value={`${((nutrition.water || 0) / 1000).toFixed(1)} L`} icon={<Droplets className="size-5" />} context="Today's recorded water" detail="Total milliliters logged today, converted to liters. Your editable hydration target remains in Nutrition." action={() => setTab("Nutrition")} actionLabel="Log water" />
+        <MetricCard label="Protein today" value={`${nutrition.protein || 0} g`} icon={<Utensils className="size-5" />} context="Fuel for your training" detail="Grams saved in today's nutrition record, including meals you've logged. This is a tracker, not a medical recommendation." action={() => setTab("Nutrition")} actionLabel="Open nutrition" />
+      </div>
       {tab === "Gym" ? <GymSection /> : <NutritionSection />}
     </div>
   );

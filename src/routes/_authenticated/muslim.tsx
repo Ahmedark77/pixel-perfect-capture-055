@@ -1,3 +1,4 @@
+import { MetricCard } from "@/components/MetricCard";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { getItem, removeItem, todayKey, uid, useStore } from "@/lib/store";
@@ -250,7 +251,12 @@ function MuslimPage() {
         ariaLabel="Muslim sections"
       />
 
-      {tab === "Overview" && <OverviewSection day={day} stats={stats} verse={verse} />}
+      {tab === "Overview" && <><div className="hidden grid-cols-2 gap-4 md:grid xl:grid-cols-4">
+        <MetricCard label="Prayers today" value={`${stats.prayersToday}/5`} featured icon={<span className="text-lg">☾</span>} context="Your daily foundation" detail="Checked obligatory prayers in today's record, out of five. Past days without a record are not verified prayer activity." progress={stats.prayersToday * 20} action={() => setTab("Prayers")} actionLabel="Open prayer tracker" />
+        <MetricCard label="Qur'an reading" value={`${day.quranPages || 0} pages`} icon={<span className="text-lg">۞</span>} context="Today's recorded pages" detail="Pages you've logged today. Your reading goal and Juz tracker remain in the Qur'an tab." action={() => setTab("Qur'an")} actionLabel="Continue reading" />
+        <MetricCard label="Daily adhkar" value={`${Number(!!day.morningAdhkar) + Number(!!day.eveningAdhkar)}/2`} icon={<span className="text-lg">✧</span>} context="Morning and evening" detail="Today's morning and evening adhkar completion flags, out of two." action={() => setTab("Adhkar")} actionLabel="Open adhkar" />
+        <MetricCard label="Islamic reading" value={`${day.bookPages || 0} pages`} icon={<span className="text-lg">▤</span>} context="Today's book reading" detail="Pages logged today in your Islamic book reading record. Saved library entries are unchanged." action={() => setTab("Library")} actionLabel="Open your library" />
+      </div><OverviewSection day={day} stats={stats} verse={verse} /></>}
       {tab === "Prayers" && <PrayersSection day={day} setDay={setDay} toggle={toggle} setCount={setCount} />}
       {tab === "Qur'an" && <QuranSection day={day} setCount={setCount} />}
       {tab === "Adhkar" && <AdhkarDhikrSection day={day} setDay={setDay} toggle={toggle} />}

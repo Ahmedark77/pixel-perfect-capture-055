@@ -1,3 +1,4 @@
+import { MetricCard } from "@/components/MetricCard";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
 import { useEffect, useRef, useState } from "react";
@@ -180,6 +181,11 @@ function KnowledgePage() {
 
       <ModuleTabs tabs={KNOWLEDGE_TABS} active={tab} onChange={setTab} ariaLabel="Knowledge sections" />
 
+      <div className="hidden grid-cols-3 gap-4 md:grid">
+        <MetricCard label="Focus today" value={`${day.minutes} min`} featured icon={<Timer className="size-5" />} context="Time invested in learning" detail="Minutes saved in today's study record, including logged focus sessions and manual entries." action={() => setTab("Study")} actionLabel="Open focus workspace" />
+        <MetricCard label="Learning milestones" value={`${milestones.filter((item) => item.done).length}/${milestones.length}`} icon={<Map className="size-5" />} context="Your personal learning roadmap" detail="Checked milestones across your saved learning roadmaps. Preset suggestions are not counted until imported." action={() => setTab("Roadmap")} actionLabel="Continue your roadmap" />
+        <MetricCard label="Personal library" value={`${books.length} books`} icon={<BookOpen className="size-5" />} context="Ideas worth investing in" detail="Books in your saved personal library. Suggested books are not included unless you add them." action={() => setTab("Library")} actionLabel="Explore your books" />
+      </div>
       {tab === "Study" && <StudyWorkspace day={day} setDay={setDay} />}
       {tab === "Roadmap" && <RoadmapTab items={milestones} setItems={setMilestones} />}
       {tab === "Library" && <LibraryTab items={books} setItems={setBooks} />}

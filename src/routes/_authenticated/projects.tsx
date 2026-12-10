@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ProjectPortfolio } from "@/components/ProjectPortfolio";
+import { projectHealth } from "@/lib/workspace-insights";
+import { todayKey } from "@/lib/store";
 import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
 import { useStore, uid } from "@/lib/store";
@@ -99,6 +102,11 @@ function normalize(p: Partial<Project> | null | undefined): Project {
 
 export const Route = createFileRoute("/_authenticated/projects")({
   ssr: false,
+  validateSearch: (search: Record<string, unknown>): { projectQuery?: string; projectStatus?: string; projectView?: string } => ({
+    projectQuery: typeof search["projectQuery"] === "string" ? search["projectQuery"] : undefined,
+    projectStatus: typeof search["projectStatus"] === "string" ? search["projectStatus"] : undefined,
+    projectView: typeof search["projectView"] === "string" ? search["projectView"] : undefined,
+  }),
   head: () => pageHead("Projects", "Plan projects end to end with canvas, research, strategy, and execution steps in The Architect."),
   component: ProjectsPage,
 });
@@ -113,7 +121,12 @@ function ProjectsPage() {
   const [newName, setNewName] = useState("");
   const [newPrio, setNewPrio] = useState<Priority>("P2");
   const [newType, setNewType] = useState(TYPES[0]);
-  const [filter, setFilter] = useState<"All" | Status>("All");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const filter = STATUSES.find((status) => status === search.projectStatus) ?? "All";
+  const setFilter = (status: "All" | Status) => void navigate({ search: (prev) => ({ ...prev, projectStatus: status }) });
+  const query = search.projectQuery ?? "";
+  const listView = search.projectView === "List";
 
   const add = () => {
     if (!newName.trim()) return;
@@ -185,8 +198,7 @@ function ProjectsPage() {
     };
   }, [projects]);
 
-  const visible =
-    filter === "All" ? projects : projects.filter((p) => p.status === filter);
+  const visible = projects.filter((project) => (filter === "All" || project.status === filter) && `${project.name} ${project.description ?? ""}`.toLowerCase().includes(query.toLowerCase()));
 
   return (
     <div className="projects-workspace px-5 py-6 space-y-5">
@@ -197,6 +209,8 @@ function ProjectsPage() {
         </p>
       </header>
 
+      <ProjectPortfolio projects={projects} />
+      <div className="md:hidden">
       <SectionCard title="Portfolio stats">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <StatTile label="Projects" value={String(stats.total)} tone="primary" />
@@ -222,6 +236,7 @@ function ProjectsPage() {
         </div>
       </SectionCard>
 
+      </div>
       <SectionCard title="New project">
         <div className="grid gap-2">
           <input
@@ -262,6 +277,7 @@ function ProjectsPage() {
         </div>
       </SectionCard>
 
+      <div className="hidden flex-wrap items-center justify-between gap-3 md:flex"><input aria-label="Search projects" placeholder="Search your projects…" value={query} onChange={(event) => void navigate({ replace: true, search: (prev) => ({ ...prev, projectQuery: event.target.value || undefined }) })} className="min-w-0 flex-1 rounded-xl border border-input bg-card px-4 py-3 text-sm" /><div className="flex gap-1 rounded-xl border border-border p-1">{["Cards", "List"].map((view) => <button key={view} aria-pressed={(listView ? "List" : "Cards") === view} onClick={() => void navigate({ search: (prev) => ({ ...prev, projectView: view }) })} className={`rounded-lg px-3 py-2 text-xs ${((listView ? "List" : "Cards") === view) ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}>{view}</button>)}</div></div>
       <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
         {(["All", ...STATUSES] as const).map((s) => (
           <button
@@ -283,7 +299,7 @@ function ProjectsPage() {
           No projects here yet. Add your first above.
         </p>
       ) : (
-        <div className="project-grid space-y-3">
+        <div className={`project-grid space-y-3 ${listView ? "project-list" : ""}`}>
           {visible.map((p, i) => (
             <ProjectCard
               key={p.id}
@@ -373,7 +389,7 @@ function ProjectCard({
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
+    <div className="project-card rounded-2xl border border-border bg-card p-4">
       <div className="flex items-start gap-2">
         <div className="flex flex-col">
           <button
@@ -537,6 +553,7 @@ function ProjectCard({
         </div>
       </div>
 
+      <p className={`mt-4 hidden text-xs font-medium md:block ${projectHealth(project, todayKey()) === "Needs attention" ? "text-destructive" : "text-muted-foreground"}`}>{projectHealth(project, todayKey())} · {project.steps.filter((step) => !step.done).length} steps remaining</p>
       {/* Status + progress */}
       <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
         <select
@@ -566,6 +583,7 @@ function ProjectCard({
       </div>
 
       <button
+        aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
         className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary"
       >

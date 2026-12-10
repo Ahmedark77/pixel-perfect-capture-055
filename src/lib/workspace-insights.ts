@@ -21,3 +21,8 @@ export function comparison(current: number, previous: number): string {
   const change = Math.round(((current - previous) / Math.abs(previous)) * 100);
   return `${change > 0 ? "+" : ""}${change}% vs previous month`;
 }
+export function projectHealth(project: { deadline?: string; steps: { done?: boolean; deadline?: string }[] }, today: string): "Complete" | "Needs attention" | "On track" | "Not scheduled" {
+  if (project.steps.length && project.steps.every((step) => step.done)) return "Complete";
+  if ((project.deadline && project.deadline < today) || project.steps.some((step) => !step.done && !!step.deadline && step.deadline < today)) return "Needs attention";
+  return project.deadline || project.steps.some((step) => step.deadline) ? "On track" : "Not scheduled";
+}

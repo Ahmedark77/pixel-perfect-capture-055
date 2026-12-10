@@ -315,3 +315,56 @@
   .workspace-sidebar > div:last-child a > span:last-child { background: color-mix(in oklab, var(--workspace-deep-foreground) 16%, transparent); }
   .workspace-sidebar > div:last-child a > span:last-child > span { background: var(--indigo-glow); }
 }
+
+/* Premium personal workspace: the reference hierarchy, without sample business data. */
+@media (min-width: 768px) {
+  #workspace-content { font-size: 13px; }
+  #workspace-content > div > header h1 { font-size: 32px; letter-spacing: -.045em; }
+  #workspace-content > div > header p { font-size: 12px; line-height: 1.7; }
+  #workspace-content .workspace-panel { border-radius: 16px; }
+  #workspace-content .workspace-panel h2 { font-size: 18px; letter-spacing: -.025em; }
+  #workspace-content .module-tabs { background: transparent; }
+  #workspace-content .module-tabs button { gap: 8px; padding-inline: 10px; }
+  #workspace-content .module-tabs button[aria-selected="true"] { color: var(--primary); }
+  .metric-card { padding: 20px !important; transition: border-color 180ms, transform 180ms, box-shadow 180ms; }
+  .metric-card:hover { border-color: color-mix(in oklab, var(--primary) 50%, var(--border)) !important; transform: translateY(-2px); }
+  #workspace-content .metric-featured { background: linear-gradient(135deg, var(--workspace-deep), var(--navy-2)); color: var(--workspace-deep-foreground); border-color: color-mix(in oklab, var(--primary) 50%, var(--border)); }
+  .metric-featured .text-muted-foreground { color: inherit; opacity: .75; }
+  .metric-featured .metric-icon { background: color-mix(in oklab, var(--workspace-deep-foreground) 10%, transparent); }
+  .metric-featured .bg-ring-track { background: color-mix(in oklab, var(--workspace-deep-foreground) 12%, transparent); }
+  .metric-detail { animation: workspace-reveal 180ms ease-out; }
+  .metric-action { transition: opacity 180ms; }
+  .metric-action:hover { opacity: .7; }
+  .stat-tile { transition: border-color 180ms, transform 180ms; }
+  .stat-tile:hover { border-color: var(--primary); transform: translateY(-2px); }
+  .stat-details[open] svg { transform: rotate(180deg); }
+  .task-card { transition: border-color 180ms, box-shadow 180ms; }
+  .task-card:hover { border-color: var(--primary); box-shadow: var(--workspace-shadow); }
+  .task-card[draggable="true"] { cursor: grab; }
+  .task-card[draggable="true"]:active { cursor: grabbing; }
+  .projects-workspace { display: block; }
+  .projects-workspace > * + * { margin-top: 24px; }
+  .project-card { transition: border-color 180ms, box-shadow 180ms; }
+  .project-card:hover { border-color: var(--primary) !important; }
+  .project-list { grid-template-columns: minmax(0, 1fr) !important; }
+  .finance-secondary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .finance-secondary > * { margin: 0; min-width: 0; }
+  #finance-accounts { grid-column: 1 / -1; }
+  #workspace-content :is(button,a,input,select,textarea):focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+@media (min-width: 1280px) {
+  .finance-secondary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@keyframes workspace-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .metric-card, .stat-tile, .task-card, .project-card, .metric-detail { animation: none; transition: none; }
+  .metric-card:hover, .stat-tile:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+@media (min-width: 768px) {
+  .metric-card { display: flex; flex-direction: column; }
+  .metric-action { margin-top: auto; padding-top: 12px; }
+  .metric-card > p:last-of-type { margin-bottom: 16px; }
+  .metric-card > [role="progressbar"] { margin-bottom: 18px; }
+}

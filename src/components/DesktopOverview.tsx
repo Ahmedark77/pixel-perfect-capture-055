@@ -1,3 +1,4 @@
+import { AnimatedValue } from "@/components/MetricCard";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CalendarDays, CheckCheck, Clock, FolderKanban, Moon, Plus, Wallet } from "lucide-react";
 import { ProgressRing } from "@/components/ProgressRing";
@@ -61,7 +62,7 @@ export function DesktopOverview(props: OverviewProps) {
         </Link>
         <Link to="/finance" className="workspace-panel kpi-card">
           <div className="flex items-center justify-between text-sm text-muted-foreground"><span>Net worth</span><Wallet className="size-4" /></div>
-          <p className="mt-6 truncate font-display text-4xl font-semibold tabular-nums">{props.netWorth}</p>
+          <p className="mt-6 truncate font-display text-4xl font-semibold tabular-nums"><AnimatedValue value={props.netWorth} /></p>
           <p className="mt-3 text-xs text-muted-foreground">Across your saved accounts</p>
         </Link>
       </div>
@@ -72,7 +73,7 @@ export function DesktopOverview(props: OverviewProps) {
             <div><h2 className="font-display text-xl font-semibold">Your weekly rhythm</h2><p className="mt-1 text-xs text-muted-foreground">Prayer consistency · the last seven days</p></div>
             <span className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">Last 7 days</span>
           </div>
-          <div className="mt-6 flex items-baseline gap-3"><p className="font-display text-3xl font-semibold">{props.weekAverage}%</p><span className="text-xs text-muted-foreground">weekly average · five prayers per day</span></div>
+          <div className="mt-6 flex items-baseline gap-3"><p className="font-display text-3xl font-semibold"><AnimatedValue value={`${props.weekAverage}%`} /></p><span className="text-xs text-muted-foreground">weekly average · five prayers per day</span></div>
           <svg viewBox="0 0 700 270" className="mt-5 w-full overflow-visible" role="img" aria-label="Seven-day prayer consistency chart">
             <defs><linearGradient id="rhythm-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--primary)" stopOpacity="0.28" /><stop offset="100%" stopColor="var(--primary)" stopOpacity="0.015" /></linearGradient></defs>
             {[0, 25, 50, 75, 100].map((value) => <g key={value}><line x1="48" x2="648" y1={218 - value * 1.7} y2={218 - value * 1.7} stroke="var(--border)" strokeDasharray="3 6" /><text x="0" y={222 - value * 1.7} fill="var(--muted-foreground)" fontSize="10">{value}%</text></g>)}

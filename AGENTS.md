@@ -15,3 +15,7 @@
 - Use the shared page-head helper for content metadata so every screen has its own title and share description.
 - Use the CSS-responsive glass workspace at 768px and above, with an inset sidebar, shared desktop card surfaces, and a separate DesktopOverview composition; below that keep touch navigation. This prevents desktop redesigns from altering tracker or phone behavior.
 - Animate the shared desktop active pill with GSAP and honor reduced-motion preferences; this keeps navigation feedback consistent without animating mobile controls.
+
+- Keep task board stages compatible with the existing done flag and date-keyed task store; this preserves dashboard, phone, and synchronization behavior.
+- Derive finance analytics and project health from saved records in shared client-safe insight helpers, never sample values; this makes chart and deadline rules testable.
+- Use MetricCard for new desktop summaries and leave touch compositions separate; this provides consistent accessible details and reduced-motion counters.

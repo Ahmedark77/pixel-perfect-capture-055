@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useStore, todayKey, uid, removeItem } from "@/lib/store";
 import { PillToggle, ResetButton, SectionCard } from "@/routes/_authenticated/muslim";
 import { Plus, Trash2, Pencil, Check, X } from "lucide-react";
@@ -39,8 +39,9 @@ function Hard75Page() {
     tasks.length > 0 &&
     tasks.every((t) => day.checks?.[t.id]);
   // Auto-save day.done when all checked
-  if (allChecked && !day.done) setDay((d) => ({ ...d, done: true }));
-  if (!allChecked && day.done) setDay((d) => ({ ...d, done: false }));
+  useEffect(() => {
+    if (Boolean(day.done) !== Boolean(allChecked)) setDay((d) => ({ ...d, done: Boolean(allChecked) }));
+  }, [allChecked, day.done, setDay]);
 
   // Count completed days across last 100 days
   const completedDays = countCompleted(start, tasks);

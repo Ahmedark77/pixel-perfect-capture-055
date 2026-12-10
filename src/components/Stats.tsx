@@ -1,3 +1,5 @@
+import { AnimatedValue } from "@/components/MetricCard";
+import { Activity, ChevronDown } from "lucide-react";
 import type { Hist } from "@/lib/stats";
 import { cn } from "@/lib/utils";
 
@@ -22,13 +24,14 @@ export function StatTile({
           : "text-foreground";
   return (
     <div className="stat-tile min-w-0 rounded-xl border border-border bg-background p-2.5 text-center md:p-4 md:text-left">
-      <div className="truncate text-[10px] uppercase tracking-wider text-muted-foreground">
-        {label}
+      <div className="flex items-center justify-center gap-2 truncate text-[10px] uppercase tracking-wider text-muted-foreground md:justify-between">
+        {label}<Activity className="hidden size-3.5 shrink-0 text-primary md:block" />
       </div>
       <div className={cn("mt-0.5 font-display text-lg font-bold tabular-nums", color)}>
-        {value}
+        <span className="md:hidden">{value}</span><span className="hidden md:inline" aria-hidden="true"><AnimatedValue value={value} /></span><span className="sr-only hidden md:inline">{value}</span>
       </div>
       {sub && <div className="truncate text-[10px] text-muted-foreground">{sub}</div>}
+      <details className="stat-details mt-3 hidden border-t border-border pt-2 md:block"><summary className="flex cursor-pointer list-none items-center justify-between text-[10px] text-muted-foreground">Metric details<ChevronDown className="size-3" /></summary><p className="mt-2 text-xs leading-relaxed text-muted-foreground">{label}: {value}{sub ? ` · ${sub}` : ""}. Based on your saved tracker records.</p></details>
     </div>
   );
 }

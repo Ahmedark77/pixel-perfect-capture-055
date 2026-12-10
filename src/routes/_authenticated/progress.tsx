@@ -141,7 +141,7 @@ const TABS: readonly ModuleTab<"Overview" | "Systems" | "Habits" | "Skills" | "J
   { id: "Systems", label: "Systems", icon: Layers },
   { id: "Habits", label: "Habits", icon: Repeat },
   { id: "Skills", label: "Skills", icon: Sparkle },
-  { id: "Journal", label: "Journal", icon: NotebookPen, Target, CheckCheck, TrendingUp },
+  { id: "Journal", label: "Journal", icon: NotebookPen },
 ];
 type Tab = (typeof TABS)[number]["id"];
 
@@ -227,6 +227,7 @@ function OverviewSection() {
         </div>
       </section>
 
+      <details className="hidden rounded-xl border border-border bg-card/50 p-4 md:block"><summary className="cursor-pointer text-xs font-semibold text-primary">Make this workspace work for you</summary><p className="mt-3 text-xs leading-relaxed text-muted-foreground">Start with your Top 5 priorities, then add tasks below. Move a task to Doing when you begin and Done when you finish. Add habits in the Habits tab, build repeatable actions in Systems, and reflect in Journal. Your records stay personal.</p></details>
       <SystemsPulse />
 
       <div id="daily-priorities" className="scroll-mt-28"><Top5Section /></div>

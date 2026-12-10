@@ -1,3 +1,4 @@
+import { MetricCard } from "@/components/MetricCard";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
 import { useMemo, useState } from "react";
@@ -160,6 +161,11 @@ function SchedulePage() {
 
       <ModuleTabs tabs={SCHEDULE_TABS} active={tab} onChange={setTab} ariaLabel="Schedule sections" />
 
+      <div className="hidden grid-cols-3 gap-4 md:grid">
+        <MetricCard label="Today's appointments" value={String(events.filter((event) => event.date === today).length)} featured icon={<Clock className="size-5" />} context={`${todayType} · ${today}`} detail="Events whose saved date matches today. Routine slots are shown separately in your 24-hour planner." action={() => setTab("24h")} actionLabel="Plan your day" />
+        <MetricCard label="Upcoming events" value={String(events.filter((event) => event.date >= today).length)} icon={<CalendarRange className="size-5" />} context="Today and future saved events" detail="All events dated today or later. This count is not limited to the next week; the weekly planner shows the selected week's events." action={() => setTab("Week")} actionLabel="Open week plan" />
+        <MetricCard label="Special days today" value={String(specialsOn(specials, today).length)} icon={<Star className="size-5" />} context="Personal dates that matter" detail="Special dates landing today, including yearly repeats matched by month and day. The same records appear across your planners." action={() => setTab("Special")} actionLabel="Manage special days" />
+      </div>
       <Legend />
 
       {tab === "24h" && (

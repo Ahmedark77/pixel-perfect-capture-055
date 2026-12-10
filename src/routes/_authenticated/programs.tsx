@@ -1,3 +1,4 @@
+import { MetricCard } from "@/components/MetricCard";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/page-head";
 import { useState } from "react";
@@ -117,6 +118,11 @@ function ProgramsPage() {
         <ResetButton onClick={() => removeItem(`programs:${def.id}:${today}`)} />
       </header>
 
+      <div className="hidden grid-cols-3 gap-4 md:grid">
+        <MetricCard label="Active challenge" value={def.name} featured icon={<span className="text-lg">◈</span>} context={`Started ${start}`} detail="Your selected personal challenge. Switching programs keeps each program's separate saved records." />
+        <MetricCard label="Complete days" value={`${completedDays}/${def.duration}`} icon={<span className="text-lg">✓</span>} context="Your challenge history" detail="Days counted complete using the current program task list. Editing the rules can change how earlier checklists are counted." progress={pct} />
+        <MetricCard label="Today's checklist" value={`${tasks.filter((task) => day.checks?.[task.id]).length}/${tasks.length}`} icon={<span className="text-lg">▤</span>} context="One day at a time" detail="Checked tasks in today's record for the selected program. Your personal rules remain editable below." />
+      </div>
       <SectionCard title="Choose a program">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {PROGRAMS.map((p) => (
